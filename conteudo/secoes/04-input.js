@@ -6,13 +6,13 @@ PI.secao({
   fimMin: 47,
   slides: [
     {
-      n: 20,
+      n: 22,
       layout: "atualizacao",
       titulo: "Atualização 3",
       texto: ["Quero digitar o resultado dos dados durante a partida."]
     },
     {
-      n: 21,
+      n: 23,
       layout: "conceito",
       titulo: "input: o banqueiro pergunta",
       codigo: [
@@ -28,7 +28,7 @@ print(dado)`,
       fala: "O input faz o programa parar e esperar alguém digitar. O texto entre aspas é a pergunta que aparece na tela."
     },
     {
-      n: 22,
+      n: 24,
       layout: "conceito",
       titulo: "A pegadinha",
       codigo: [
@@ -46,7 +46,7 @@ print(a + b)`,
       resposta: `O input sempre entrega texto. Texto mais texto junta, não soma. É o caso do saldo = "1500" de antes.`
     },
     {
-      n: "22b",
+      n: 25,
       layout: "conceito",
       titulo: "Concatenação: juntando textos",
       codigo: [
@@ -66,7 +66,7 @@ Saldo: 1500` }]
       fala: "Esse + entre textos tem nome: concatenação. Ele cola um texto no outro, sem espaço, por isso o espaço vai dentro das aspas. Número não cola direto em texto: o str() transforma o 1500 em texto. Sem ele, o Python dá TypeError."
     },
     {
-      n: 23,
+      n: 26,
       layout: "conceito",
       titulo: "int(): o conversor",
       codigo: [
@@ -83,7 +83,7 @@ print(a + b)`,
       fala: "O int() transforma o texto em número inteiro. Agora 3 + 4 dá 7."
     },
     {
-      n: 24,
+      n: 27,
       layout: "conceito",
       titulo: "Operadores: o caixa do banco",
       codigo: [
@@ -100,7 +100,7 @@ parte = 100 / 4        # dividir entre 4: 25.0`,
       fala: "Destaque que a divisão com / sempre dá decimal."
     },
     {
-      n: 25,
+      n: 28,
       layout: "enunciado",
       titulo: "Atividade 3: enunciado",
       texto: [
@@ -119,7 +119,7 @@ Aluguel da companhia: 70`
       atividade: "3"
     },
     {
-      n: 26,
+      n: 29,
       layout: "resposta",
       titulo: "Atividade 3: resposta e ranking",
       codigo: [

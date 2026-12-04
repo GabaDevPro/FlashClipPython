@@ -6,13 +6,13 @@ PI.secao({
   fimMin: 75,
   slides: [
     {
-      n: 27,
+      n: 30,
       layout: "atualizacao",
       titulo: "Atualização 4",
       texto: ["O banqueiro precisa decidir se o jogador pode comprar a propriedade."]
     },
     {
-      n: 28,
+      n: 31,
       layout: "conceito",
       titulo: "Comparando valores",
       texto: ["Cada comparação responde True ou False."],
@@ -41,7 +41,7 @@ False`,
       fala: "Destaque: um = guarda valor; dois == comparam."
     },
     {
-      n: "29a",
+      n: 32,
       layout: "cartas",
       titulo: "if e else: se e senão",
       itens: [
@@ -52,7 +52,7 @@ False`,
       fala: "Antes do código, a ideia. Em português a gente já fala assim: se chover, levo guarda-chuva; senão, vou de boné. O if testa uma condição, aquela que vimos no slide anterior e que responde True ou False. O else é o plano B: não tem condição e só roda quando o if falhou. Sempre roda exatamente um dos dois. Leia a frase de baixo: no próximo slide ela vira código."
     },
     {
-      n: "29b",
+      n: 33,
       layout: "conceito",
       titulo: "if / else: tirou dupla?",
       codigo: [
@@ -75,7 +75,7 @@ else:
       fala: "No jogo, quem tira dois dados iguais joga de novo. Destaque os dois pontos no fim da linha e os 4 espaços de recuo. O recuo diz o que pertence a cada caminho."
     },
     {
-      n: 30,
+      n: 34,
       layout: "erro",
       titulo: "Onde está o erro?",
       destaque: "Indentação!!!",
@@ -100,7 +100,7 @@ IndentationError: expected an indented block after 'if' statement on line 3`,
       interacao: "Rode o exemplo sem os 4 espaços e mostre o IndentationError. A plateia diz o que falta."
     },
     {
-      n: "30b",
+      n: 35,
       layout: "conceito",
       titulo: "Indentação: o recuo manda",
       texto: [
@@ -130,7 +130,7 @@ Fim do turno`,
       fala: "Logo depois do erro: o Python não usa chaves nem \"fim\", ele usa o recuo. Tudo que está 4 espaços para dentro depois dos dois pontos pertence ao if ou ao else. Mostre as duas linhas recuadas do if: as duas rodam juntas. A última linha voltou para a margem, então está fora do if e do else e roda sempre. Pergunte antes de revelar: o que sai na tela? Dica: é só apertar Tab no começo da linha que o compilador coloca os 4 espaços certinhos; muitas vezes ele já recua sozinho depois dos dois pontos."
     },
     {
-      n: 31,
+      n: 36,
       layout: "enunciado",
       titulo: "Atividade 4a: enunciado",
       texto: [
@@ -149,7 +149,7 @@ Fim do turno`,
       atividade: "4a"
     },
     {
-      n: 32,
+      n: 37,
       layout: "resposta",
       titulo: "Atividade 4a: resposta e ranking",
       codigo: [
@@ -171,7 +171,7 @@ else:
       atividade: "4a"
     },
     {
-      n: 33,
+      n: 38,
       layout: "conceito",
       titulo: "elif: o terceiro caminho",
       itens: [
@@ -195,7 +195,7 @@ else:
       fala: `O elif é "senão, se". Ele testa uma segunda condição antes de cair no else.`
     },
     {
-      n: 34,
+      n: 39,
       layout: "enunciado",
       titulo: "Atividade 4b: enunciado",
       texto: ["Atualize o programa: se o saldo for exatamente igual ao preço, avise que o jogador vai ficar zerado."],
@@ -211,7 +211,7 @@ else:
       atividade: "4b"
     },
     {
-      n: 35,
+      n: 40,
       layout: "resposta",
       titulo: "Atividade 4b: resposta e ranking",
       codigo: [

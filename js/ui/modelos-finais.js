@@ -29,7 +29,7 @@
   };
 
   function roleta() {
-    // Roda grande do sorteio (slide 37 e camada sobre o slide 53).
+    // Roda grande do sorteio (slide 42 e camada sobre o slide 58).
     // roleta--ociosa: balança devagar enquanto espera o sorteio.
     return el('div', 'roleta roleta--ociosa', [P.svg(RODA, 'roleta__roda'), txt('span', 'roleta__miolo', 'SORTEIO'), txt('p', 'roleta__resultado', '')]);
   }

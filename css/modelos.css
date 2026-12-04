@@ -50,7 +50,7 @@
 .linha-cartas--5 .carta__corpo { align-items: flex-start; }
 .grade-cartas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
 .grade-cartas .carta { height: 520px; }
-/* Duas cartas (slide 29a): metade da largura cada e frase de exemplo embaixo. */
+/* Duas cartas (slide 32): metade da largura cada e frase de exemplo embaixo. */
 .grade-cartas:has(> .carta:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; gap: 56px; }
 .grade-cartas:has(> .carta:nth-child(2):last-child) .carta { height: 380px; }
 .grade-cartas:has(> .carta:nth-child(2):last-child) .carta__titulo { font-family: var(--fonte-codigo); font-size: 56px; }
@@ -79,14 +79,14 @@
 .lista-numerada__textos strong { font: var(--texto-destaque); font-size: 50px; }
 .lista-numerada__textos strong + span { font-size: 38px; color: var(--cor-texto-suave); }
 
-/* Instruções (slides 4 e 55) */
+/* Instruções (slides 4 e 60) */
 .slide--instrucoes .lista-numerada { gap: 56px; margin-top: 40px; }
 .slide--instrucoes .lista-numerada__casa { width: 130px; height: 130px; font-size: 84px; }
 .slide--instrucoes .lista-numerada__textos { font-size: 56px; }
 .instrucoes__arte { position: absolute; right: 150px; bottom: 120px; display: flex; align-items: flex-end; gap: 40px; }
 .instrucoes__arte .dado { transform: rotate(12deg); }
 .instrucoes__link { display: flex; flex-direction: column; gap: 48px; }
-/* Link com passos (slide 3b): texto ao lado da caixa e passos menores para caber. */
+/* Link com passos (slide 7): texto ao lado da caixa e passos menores para caber. */
 .slide--instrucoes:has(.instrucoes__link + .lista-numerada) .instrucoes__link { flex-direction: row-reverse; justify-content: flex-end; align-items: center; }
 .instrucoes__link + .lista-numerada { gap: 32px; margin-top: 56px; }
 .instrucoes__link + .lista-numerada .lista-numerada__casa { width: 100px; height: 100px; font-size: 64px; }
@@ -152,7 +152,7 @@
 .tabela-itens dd { margin: 0; font: var(--texto-corpo); font-size: 36px; }
 
 /* Erro */
-/* Carimbo no canto de baixo (slide 30): aparece no clique junto com a saída. */
+/* Carimbo no canto de baixo (slide 34): aparece no clique junto com a saída. */
 .erro__destaque {
   position: absolute; right: 96px; bottom: 50px; margin: 0; padding: 4px 32px;
   rotate: -3deg; background: var(--cor-carta); border: 6px solid var(--cor-destaque);
@@ -326,7 +326,7 @@
   font-feature-settings: "liga" 0, "calt" 0;
 }
 
-/* Roleta sobre o slide 53 e melhor jogada do slide 51 */
+/* Roleta sobre o slide 58 e melhor jogada do slide 56 */
 .roleta-sobreposta {
   position: absolute;
   inset: 0;

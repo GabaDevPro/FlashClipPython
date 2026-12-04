@@ -6,13 +6,13 @@ PI.secao({
   fimMin: 46,
   slides: [
     {
-      n: 47,
+      n: 52,
       layout: "impacto",
       titulo: "Pronto para a rodada final?",
       fala: `"Agora é tudo junto: input, if, laço. Vale R$ 500 para o 1º."`
     },
     {
-      n: 48,
+      n: 53,
       layout: "enunciado",
       titulo: "Boss: enunciado",
       itens: [
@@ -35,7 +35,20 @@ Magnata!`
       atividade: "boss"
     },
     {
-      n: 49,
+      n: 54,
+      layout: "enunciado",
+      titulo: "Boss: dicas",
+      itens: [
+        { texto: "Comece pelo laço." },
+        { texto: "O saldo começa em 1500 antes do laço." },
+        { texto: "Para descontar, use saldo = saldo - preco." }
+      ],
+      atividade: "boss",
+      apoio: true,
+      interacao: "Mostradas aos 10 minutos."
+    },
+    {
+      n: 55,
       layout: "enunciado",
       titulo: "Boss: versão com lacunas",
       codigo: [
@@ -63,20 +76,7 @@ else:
       interacao: "Mostrado aos 5 minutos para quem travou."
     },
     {
-      n: 50,
-      layout: "enunciado",
-      titulo: "Boss: dicas",
-      itens: [
-        { texto: "Comece pelo laço." },
-        { texto: "O saldo começa em 1500 antes do laço." },
-        { texto: "Para descontar, use saldo = saldo - preco." }
-      ],
-      atividade: "boss",
-      apoio: true,
-      interacao: "Mostradas aos 10 minutos."
-    },
-    {
-      n: 51,
+      n: 56,
       layout: "resposta",
       titulo: "Boss: resposta e ranking",
       codigo: [

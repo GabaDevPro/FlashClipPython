@@ -6,13 +6,13 @@ PI.secao({
   fimMin: 55,
   slides: [
     {
-      n: 52,
+      n: 57,
       layout: "ranking",
       titulo: "Ranking final",
       ranking: "final"
     },
     {
-      n: 53,
+      n: 58,
       layout: "premios",
       titulo: "Prêmios",
       itens: [
@@ -24,7 +24,7 @@ PI.secao({
       interacao: "Chamar os vencedores para a frente. Foto do grupo."
     },
     {
-      n: 54,
+      n: 59,
       layout: "proximos",
       titulo: "Próximos passos",
       itens: [
@@ -34,7 +34,7 @@ PI.secao({
       ]
     },
     {
-      n: 55,
+      n: 60,
       layout: "instrucoes",
       titulo: "Avaliação",
       texto: ["Avaliação e frequência"],
@@ -43,7 +43,7 @@ PI.secao({
       fala: "Dar os 10 minutos do Forms antes do coffee break."
     },
     {
-      n: 56,
+      n: 61,
       layout: "encerramento",
       titulo: "Obrigado"
     }

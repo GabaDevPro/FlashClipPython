@@ -6,7 +6,7 @@ PI.secao({
   fimMin: 80,
   slides: [
     {
-      n: 36,
+      n: 41,
       layout: "recap",
       titulo: "O que o banqueiro já faz",
       itens: [
@@ -19,7 +19,7 @@ PI.secao({
       fala: `"Em 75 minutos vocês construíram um banqueiro que toma decisões."`
     },
     {
-      n: 37,
+      n: 42,
       layout: "ranking",
       titulo: "Ranking parcial",
       ranking: "parcial",

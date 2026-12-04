@@ -1,13 +1,13 @@
 # Python Imobiliário (Flash Clip, PLP 3N 2026/2)
 
-Apresentação interativa do minicurso de Python do grupo do Walter (evento em 05/12, 14:00): 71 slides (os 56 do roteiro, mais 7b, 18b, 22b e 30b, o 29 dividido em 29a e 29b, e o plano B de 57 a 66), cronômetro, placar, ranking, roleta, painel do apresentador e código ao vivo. HTML, CSS e JS puros, offline por file://. Fonte de verdade das decisões: `docs/prompt-mestre.md`. Requisitos: `docs/prd.md`. Plano aprovado: `docs/plano.md`.
+Apresentação interativa do minicurso de Python do grupo do Walter (evento em 05/12, 14:00): 71 slides numerados de 1 a 71, sem letra (os 56 do roteiro com os extras encaixados em sequência, e o plano B de 62 a 71), cronômetro, placar, ranking, roleta, painel do apresentador e código ao vivo. HTML, CSS e JS puros, offline por file://. Fonte de verdade das decisões: `docs/prompt-mestre.md`. Requisitos: `docs/prd.md`. Plano aprovado: `docs/plano.md`.
 
 ## Abrir e testar
 
 - Abrir: duplo clique em `index.html` (Chrome ou Edge). Painel do apresentador: tecla P. Código ao vivo: tecla O (OneCompiler embutido; no painel, com a cola do código do slide); Esc fecha. Usa o Windows em Estender, com o painel na tela do notebook. Modo edição: tecla E (muda textos e código, cria e esconde slides; as alterações ficam no navegador por cima de `conteudo/`, seção 9 do contrato).
 - `npm test`: testes de `js/logica/` com cobertura mínima de 80% de linhas.
 - `npm run test:rapido`: os mesmos testes, sem cobertura.
-- `python scripts/conferir-gabaritos.py`: roda os gabaritos e exemplos dos slides e confere a saída e os erros dos slides 11 e 30.
+- `python scripts/conferir-gabaritos.py`: roda os gabaritos e exemplos dos slides e confere a saída e os erros dos slides 12 e 34.
 - Não há build nem lint. "Passou no build" = `index.html` aberto por file:// sem erro no console e sem requisição externa.
 
 ## Regras de file:// (não quebre)

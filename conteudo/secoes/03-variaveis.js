@@ -6,13 +6,13 @@ PI.secao({
   fimMin: 31,
   slides: [
     {
-      n: 14,
+      n: 15,
       layout: "atualizacao",
       titulo: "Atualização 2",
       texto: ["Agora o banqueiro precisa guardar os dados de cada jogador."]
     },
     {
-      n: 15,
+      n: 16,
       layout: "conceito",
       titulo: "Variável: o envelope com etiqueta",
       codigo: [
@@ -29,7 +29,7 @@ print(saldo)`,
       fala: "A variável é o envelope. A etiqueta é o nome dela e o que está dentro é o valor. O sinal de = guarda o valor no envelope. Não é o igual da matemática."
     },
     {
-      n: 16,
+      n: 17,
       layout: "cartas",
       titulo: "Os 4 tipos da ficha do jogador",
       itens: [
@@ -52,7 +52,7 @@ preso = False      # bool`,
       fala: "Destaque dois detalhes: decimal usa ponto, não vírgula; True e False começam com letra maiúscula."
     },
     {
-      n: 17,
+      n: 18,
       layout: "conceito",
       titulo: "Ao vivo: qual é o tipo?",
       codigo: [
@@ -72,7 +72,7 @@ print(type(saldo))    # <class 'str'>`,
       fala: `Mostre o type() e depois compare saldo = 1500 com saldo = "1500". Parecem iguais, mas um é número e o outro é texto. "Guardem isso, vai voltar daqui a pouco."`
     },
     {
-      n: 18,
+      n: 19,
       layout: "enunciado",
       titulo: "Atividade 2: enunciado",
       texto: [
@@ -93,7 +93,7 @@ False`
       interacao: "Versão fácil: um slide extra, mostrado aos 3 minutos, com o esqueleto pela metade."
     },
     {
-      n: "18b",
+      n: 20,
       layout: "enunciado",
       titulo: "Atividade 2: versão fácil",
       codigo: [
@@ -114,7 +114,7 @@ print(___)`
       apoio: true
     },
     {
-      n: 19,
+      n: 21,
       layout: "resposta",
       titulo: "Atividade 2: resposta e ranking",
       codigo: [

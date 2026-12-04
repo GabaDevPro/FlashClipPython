@@ -6,14 +6,14 @@ PI.secao({
   fimMin: 17,
   slides: [
     {
-      n: 8,
+      n: 9,
       layout: "atualizacao",
       titulo: "Atualização 1",
       texto: ["Preciso que o banqueiro dê boas-vindas aos jogadores."],
       fala: "Apresenta a história: a cada atividade, o dono do jogo pede uma atualização."
     },
     {
-      n: 9,
+      n: 10,
       layout: "conceito",
       ilustracao: "fantasmas",
       titulo: "print: a maldição do Hello World",
@@ -29,7 +29,7 @@ PI.secao({
       fala: "Reza a lenda que quem começa uma linguagem sem imprimir Hello, World! fica amaldiçoado. Para quebrar a maldição, o banqueiro fala em voz alta: o print mostra na tela o que está dentro dos parênteses e entre aspas."
     },
     {
-      n: 10,
+      n: 11,
       layout: "conceito",
       titulo: "Comentários: o caderninho do banqueiro",
       codigo: [
@@ -43,7 +43,7 @@ PI.secao({
       fala: "O Python ignora tudo depois do #. Serve para anotar coisas para humanos, como o banqueiro rabiscando no caderninho."
     },
     {
-      n: 11,
+      n: 12,
       layout: "erro",
       titulo: "Achou o erro?",
       codigo: [
@@ -59,7 +59,7 @@ print(Compre!)`,
       resposta: "A primeira tem P maiúsculo. A segunda está sem aspas."
     },
     {
-      n: 12,
+      n: 13,
       layout: "enunciado",
       titulo: "Atividade 1: enunciado",
       texto: ["Escreva um programa que imprima exatamente estas duas linhas e tenha um comentário no topo."],
@@ -75,7 +75,7 @@ Que comecem os negócios!`
       interacao: "Alunos fazem no compilador e enviam no sistema."
     },
     {
-      n: 13,
+      n: 14,
       layout: "resposta",
       titulo: "Atividade 1: resposta e ranking",
       codigo: [

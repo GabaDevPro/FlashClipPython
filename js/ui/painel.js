@@ -116,7 +116,7 @@
         botao('Limpar sorteados', function () {
           PI.loja.atualizar(function (e) { return Object.assign({}, e, { roleta: PI.roleta.limpar(e.roleta) }); }, { desfazivel: true });
         }, 'placar-ui__botao--leve')]),
-      el('label', 'placar-ui__linha', ['Melhor jogada (slide 51): ', melhor])]);
+      el('label', 'placar-ui__linha', ['Melhor jogada (slide 56): ', melhor])]);
   }
 
   function desenhar() {

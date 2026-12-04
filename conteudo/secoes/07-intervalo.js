@@ -6,7 +6,7 @@ PI.secao({
   fimMin: 90,
   slides: [
     {
-      n: 38,
+      n: 43,
       layout: "intervalo",
       titulo: "Intervalo",
       texto: ["Na volta, o banqueiro vai jogar rodadas inteiras sozinho."],

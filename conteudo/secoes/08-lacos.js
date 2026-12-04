@@ -6,13 +6,13 @@ PI.secao({
   fimMin: 23,
   slides: [
     {
-      n: 39,
+      n: 44,
       layout: "atualizacao",
       titulo: "Atualização 5",
       texto: ["A partida tem várias rodadas. Ninguém quer escrever o mesmo código toda hora."]
     },
     {
-      n: 40,
+      n: 45,
       layout: "conceito",
       titulo: "Do jeito cansativo",
       codigo: [
@@ -35,7 +35,7 @@ Rodada 5`,
       fala: `"E se a partida durar 50 rodadas?"`
     },
     {
-      n: 41,
+      n: 46,
       layout: "conceito",
       titulo: "for: dando voltas no tabuleiro",
       codigo: [
@@ -53,7 +53,7 @@ Volta 3`,
       fala: "O for repete o bloco para cada número. range(1, 4) gera 1, 2 e 3: o último número não entra."
     },
     {
-      n: 42,
+      n: 47,
       layout: "enunciado",
       titulo: "Atividade 5a: enunciado",
       texto: ["Use um for para imprimir as 5 rodadas da partida."],
@@ -71,7 +71,7 @@ Rodada 5`
       atividade: "5a"
     },
     {
-      n: 43,
+      n: 48,
       layout: "resposta",
       titulo: "Atividade 5a: resposta e ranking",
       codigo: [
@@ -91,7 +91,7 @@ Rodada 5`,
       atividade: "5a"
     },
     {
-      n: 44,
+      n: 49,
       layout: "conceito",
       titulo: "while: enquanto tiver dinheiro",
       codigo: [
@@ -111,7 +111,7 @@ while saldo > 0:
       fala: "O while repete enquanto a condição for verdadeira. Se esquecer de atualizar a variável, o laço nunca acaba: mostre ao vivo e pare com Ctrl+C."
     },
     {
-      n: 45,
+      n: 50,
       layout: "enunciado",
       titulo: "Atividade 5b: enunciado",
       texto: [
@@ -131,7 +131,7 @@ Você está livre!`
       atividade: "5b"
     },
     {
-      n: 46,
+      n: 51,
       layout: "resposta",
       titulo: "Atividade 5b: resposta e ranking",
       codigo: [

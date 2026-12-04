@@ -23,7 +23,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 
 | Campo | Tipo | Obrigatório | Uso |
 |---|---|---|---|
-| `n` | número ou texto | sim | Número do roteiro (`9`). Slide extra usa texto (`"3b"`, `"18b"`, `"29a"`, `"29b"`, `"30b"`) |
+| `n` | número ou texto | sim | Número inteiro, em sequência de 1 a 71, sem letra (`9`) |
 | `layout` | texto | sim | Um dos modelos da seção 3 |
 | `titulo` | texto | sim | Título na tela |
 | `texto` | lista de textos | não | Até 3 linhas na tela, fora o código |
@@ -37,10 +37,10 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 | `ranking` | `"parcial"` ou `"final"` | não | Slides 37 e 52 |
 | `roleta` | booleano | não | Slide com sorteio (37 e 53) |
 | `link` | texto | não | Chave do link em `config.links` mostrado em texto (`"forms"`) |
-| `qr` | texto | não | Chave do link em `config.links` desenhado como QR code ao lado do link (só o slide 55, `"forms"`). Gerado offline por `vendor/qrcode-generator`; link vazio mostra o aviso no lugar |
+| `qr` | texto | não | Chave do link em `config.links` desenhado como QR code ao lado do link (só o slide 60, `"forms"`). Gerado offline por `vendor/qrcode-generator`; link vazio mostra o aviso no lugar |
 | `diagrama` | texto | não | `"if-else"` ou `"elif"` |
-| `revelarSaida` | booleano | não | Qualquer modelo com código (hoje slides 28, 30 e 30b): na janela principal a saída do código só aparece no primeiro avanço; painel e PDF mostram direto |
-| `destaque` | texto | não | Modelo `erro`: frase grande embaixo do código (slide 30: "Indentação!!!"); com `revelarSaida`, aparece no mesmo clique da saída |
+| `revelarSaida` | booleano | não | Qualquer modelo com código (hoje slides 31, 34 e 35): na janela principal a saída do código só aparece no primeiro avanço; painel e PDF mostram direto |
+| `destaque` | texto | não | Modelo `erro`: frase grande embaixo do código (slide 34: "Indentação!!!"); com `revelarSaida`, aparece no mesmo clique da saída |
 | `ilustracao` | texto | não | `"envelope"` (arte ao lado do código) ou `"fantasmas"` (camada decorativa por cima); SVG embutido em `js/ui/modelos.js` |
 | `imagem` | texto | não | Modelo `conceito`: caminho de uma foto local (`assets/img/...`) ao lado do texto |
 | `credito` | texto | não | Legenda com o crédito da `imagem` (autor e licença) |
@@ -50,7 +50,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 
 `capa`, `ministrantes`, `regras`, `instrucoes`, `algoritmo`, `atualizacao`, `conceito`, `cartas`, `erro`, `enunciado`, `resposta`, `recap`, `ranking`, `intervalo`, `impacto`, `premios`, `proximos`, `encerramento`.
 
-`cartas` cobre os slides 3 e 16 (quatro cartas). `recap` é o slide 36 (módulos como propriedades compradas). `instrucoes` cobre os slides 7 (compilador: link e passos), 7b (como mostrar a resposta) e 55 (Forms, com QR code). A abertura segue a ordem pedida pela professora: capa, ministrantes, onde o Python é usado, história, algoritmo, regras, compilador e como mostrar a resposta. A seção `11-extras` (slides 57 a 66) é o plano B: fica depois do Obrigado, com os bônus `b1` a `b4` no config, e tem a linha "Plano B" de duração zero no cronograma.
+`cartas` cobre os slides 3, 17 e 32 (quatro cartas). `recap` é o slide 41 (módulos como propriedades compradas). `instrucoes` cobre os slides 7 (compilador: link e passos), 8 (como mostrar a resposta) e 60 (Forms, com QR code). A abertura segue a ordem pedida pela professora: capa, ministrantes, onde o Python é usado, história, algoritmo, regras, compilador e como mostrar a resposta. A seção `11-extras` (slides 62 a 71) é o plano B: fica depois do Obrigado, com os bônus `b1` a `b4` no config, e tem a linha "Plano B" de duração zero no cronograma.
 
 ## 4. Bloco de código
 
@@ -145,6 +145,6 @@ Lógica pura em `js/logica/edicao.js` (`PI.edicao`, testada em `tests/logica-edi
 
 - **Ligar e desligar:** a tecla E marca `pi:editando` na sessionStorage da janela principal e recarrega. Só essa janela edita; o painel recarrega sozinho quando as alterações mudam (menos com o OneCompiler aberto). No modo edição, o clique não avança o slide e a saída escondida aparece. Os slides escondidos saem da lista nas duas janelas (o painel e a principal trocam o slide atual pelo índice, então a lista é a mesma), e a barra mostra um botão "Mostrar N" para cada um. Enquanto um texto está em edição no palco, a principal não redesenha o slide.
 - **Campos editáveis:** os modelos marcam com `data-campo` o elemento de cada campo: `titulo`, `texto.0` a `texto.2`, `itens.I.titulo`, `itens.I.texto`, `itens.I.rotulo`, `codigo.I.texto`, `codigo.I.saida`, `codigo.I.rotulo` (`PI.pecas.campo`, `opcoes.campos` de `PI.pecas.carta` e `opcoes.indice` de `PI.pecas.blocoCodigo`). Texto se edita no lugar (Enter salva, Esc cancela); código e saída, numa caixa (Ctrl+Enter salva, Tab recua 4 espaços).
-- **Estado** (`pi:edicao:v1`): `{ slides: { n: { campos: { caminho: texto }, oculto } }, novos: [{ n, depoisDe, modelo }] }`. `n` em minúsculas; slide novo tem `n` = número do slide de base + `+K` (ex.: `22b+1`) e modelo `texto` ou `codigo`. `normalizar` recusa caminho fora da lista, tipo errado, mais de 40 slides novos, mais de 200 slides alterados e slide novo que depende de outro novo que ainda não apareceu na lista; corta texto em 300 caracteres e código e saída em 4.000 caracteres e 30 linhas. `aplicar` nunca devolve a lista vazia: se tudo estiver escondido, ignora o esconder.
+- **Estado** (`pi:edicao:v1`): `{ slides: { n: { campos: { caminho: texto }, oculto } }, novos: [{ n, depoisDe, modelo }] }`. `n` em minúsculas; slide novo tem `n` = número do slide de base + `+K` (ex.: `25+1`) e modelo `texto` ou `codigo`. `normalizar` recusa caminho fora da lista, tipo errado, mais de 40 slides novos, mais de 200 slides alterados e slide novo que depende de outro novo que ainda não apareceu na lista; corta texto em 300 caracteres e código e saída em 4.000 caracteres e 30 linhas. `aplicar` nunca devolve a lista vazia: se tudo estiver escondido, ignora o esconder.
 - **Barra:** novo slide de texto ou de código (entra logo depois do atual, na mesma seção), mais uma linha de texto (até 3, nos modelos `conceito`, `enunciado` e `instrucoes`), esconder (vai para o vizinho; não esconde o último slide), mostrar cada escondido, desfazer este slide (num slide comum, só as mudanças dele; no slide novo, apaga ele e os novos criados a partir dele), exportar, importar, desfazer tudo, restaurar cópia e sair. Desfazer, importar e restaurar guardam antes a versão atual em `pi:edicao:v1:anterior`, e restaurar troca as duas (dá para voltar). Título e partes de item não ficam vazios. Estado gravado fora do formato é ignorado e guardado em `pi:edicao:v1:anterior:invalido`.
 - **Arquivo exportado:** `alteracoes-slides-AAAA-MM-DD-HHMM.json`, o mesmo objeto do estado. Importar valida com `normalizar` antes de trocar; arquivo fora do formato ou acima de 1 MB é recusado com aviso.

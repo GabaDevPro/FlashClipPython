@@ -49,22 +49,16 @@ const { secoes, config } = carregarConteudo();
 const slides = secoes.flatMap((s) => s.slides);
 const porNumero = (n) => slides.find((s) => s.n === n);
 
-const PRIMEIRO_EXTRA = 57;
-const ULTIMO_EXTRA = 66;
+const PRIMEIRO_EXTRA = 62;
+const ULTIMO_EXTRA = 71;
 
 test('o conteúdo tem 11 seções e 71 slides no total', () => {
   assert.equal(secoes.length, 11);
   assert.equal(slides.length, 71);
 });
 
-test('a sequência vai de 1 a 66, com 7b, 18b, 22b e 30b depois do 7, 18, 22 e 30, e o 29 dividido em 29a e 29b', () => {
-  const esperado = [];
-  for (let i = 1; i <= ULTIMO_EXTRA; i++) {
-    if (i === 29) { esperado.push('29a', '29b'); continue; }
-    esperado.push(i);
-    if ([7, 18, 22, 30].includes(i)) esperado.push(i + 'b');
-  }
-  assert.deepEqual(slides.map((s) => s.n), esperado);
+test('os slides vão de 1 a 71 sem pular e sem letra', () => {
+  assert.deepEqual(slides.map((s) => s.n), Array.from({ length: ULTIMO_EXTRA }, (_, i) => i + 1));
 });
 
 test('a abertura segue a ordem da professora: nós, a linguagem, a história, algoritmo e o OneCompiler por fim', () => {
@@ -76,8 +70,8 @@ test('a abertura segue a ordem da professora: nós, a linguagem, a história, al
   assert.equal(porNumero(7).link, 'compilador');
 });
 
-test('o slide 22b ensina concatenação logo depois da pegadinha do 34', () => {
-  const s = porNumero('22b');
+test('o slide 25 ensina concatenação logo depois da pegadinha do 24', () => {
+  const s = porNumero(25);
   assert.match(s.titulo, /Concatenação/);
   assert.match(s.codigo[0].texto, /" \+ nome \+ "/);
   assert.match(s.codigo[0].texto, /str\(/);
@@ -85,8 +79,8 @@ test('o slide 22b ensina concatenação logo depois da pegadinha do 34', () => {
 });
 
 test('o desafio do while (5b) conta subindo, de 1 até 3', () => {
-  const enunciado = porNumero(45);
-  const gabarito = porNumero(46).codigo[0];
+  const enunciado = porNumero(50);
+  const gabarito = porNumero(51).codigo[0];
   assert.equal(enunciado.atividade, '5b');
   assert.match(enunciado.texto.join(' '), /de 1 até 3/);
   assert.match(gabarito.texto, /while \w+ <= 3:/);
@@ -150,17 +144,17 @@ test('toda atividade citada num slide existe em config.atividades', () => {
   }
 });
 
-test('os slides 37 e 52 mostram o ranking', () => {
-  assert.equal(porNumero(37).ranking, 'parcial');
-  assert.equal(porNumero(52).ranking, 'final');
+test('os slides 42 e 57 mostram o ranking', () => {
+  assert.equal(porNumero(42).ranking, 'parcial');
+  assert.equal(porNumero(57).ranking, 'final');
 });
 
-test('o slide 55 mostra o link e o QR code do Forms, e nenhum outro slide tem QR', () => {
-  assert.equal(porNumero(55).layout, 'instrucoes');
-  assert.equal(porNumero(55).link, 'forms');
-  assert.equal(porNumero(55).qr, 'forms');
-  assert.ok(porNumero(55).link in config.links);
-  assert.deepEqual(slides.filter((s) => s.qr !== undefined).map((s) => s.n), [55]);
+test('o slide 60 mostra o link e o QR code do Forms, e nenhum outro slide tem QR', () => {
+  assert.equal(porNumero(60).layout, 'instrucoes');
+  assert.equal(porNumero(60).link, 'forms');
+  assert.equal(porNumero(60).qr, 'forms');
+  assert.ok(porNumero(60).link in config.links);
+  assert.deepEqual(slides.filter((s) => s.qr !== undefined).map((s) => s.n), [60]);
 });
 
 test('o prêmio do 1º lugar de cada atividade é chocolate', () => {

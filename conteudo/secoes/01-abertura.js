@@ -82,7 +82,7 @@ PI.secao({
       interacao: "Todos abrem o link agora. Quem não conseguir levanta a mão antes da primeira atividade."
     },
     {
-      n: "7b",
+      n: 8,
       layout: "instrucoes",
       titulo: "Como mostrar sua resposta",
       itens: [

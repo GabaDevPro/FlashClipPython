@@ -98,7 +98,7 @@ Ordem pedida pela professora: nós, a linguagem, a história, algoritmo e, por f
 - **Fala:** Abra o link no projetor e mostre ao vivo: apague o exemplo, escreva um print, clique em Run. Não precisa fazer Login. Enquanto o programa espera um input, o botão Run vira Stop.
 - **Interação:** Todos abrem o link agora. Quem não conseguir levanta a mão antes da primeira atividade.
 
-#### Slide 7b: Como mostrar sua resposta
+#### Slide 8: Como mostrar sua resposta
 
 - **Na tela:** 3 passos: escreva e teste no compilador; terminou, levante a mão; um ministrante confere o código na sua tela.
 - **Interação:** Aquecimento sem pontos: todos abrem o compilador e rodam um print de teste. Sem sistema de envio: os ministrantes passam nas carteiras e anotam a ordem de quem terminou.
@@ -107,12 +107,12 @@ Ordem pedida pela professora: nós, a linguagem, a história, algoritmo e, por f
 
 Tempo: 3 min de explicação, 5 min para tentar e 2 min de ranking e prêmio.
 
-#### Slide 8: Atualização 1
+#### Slide 9: Atualização 1
 
 - **Na tela:** Mensagem do dono do jogo: "Preciso que o banqueiro dê boas-vindas aos jogadores."
 - **Fala:** Apresenta a história: a cada atividade, o dono do jogo pede uma atualização.
 
-#### Slide 9: print: a maldição do Hello World
+#### Slide 10: print: a maldição do Hello World
 
 - **Na tela:** O código e a saída lado a lado.
 - **Fala:** Reza a lenda que quem começa uma linguagem sem imprimir Hello, World! fica amaldiçoado. Para quebrar a maldição, o banqueiro fala em voz alta: o print mostra na tela o que está dentro dos parênteses e entre aspas.
@@ -123,7 +123,7 @@ Tempo: 3 min de explicação, 5 min para tentar e 2 min de ranking e prêmio.
 print("Hello, World!")
 ```
 
-#### Slide 10: Comentários: o caderninho do banqueiro
+#### Slide 11: Comentários: o caderninho do banqueiro
 
 - **Na tela:** Uma linha começando com #.
 - **Fala:** O Python ignora tudo depois do #. Serve para anotar coisas para humanos, como o banqueiro rabiscando no caderninho.
@@ -134,7 +134,7 @@ print("Hello, World!")
 # Isto é um comentário. O Python não executa.
 ```
 
-#### Slide 11: Achou o erro?
+#### Slide 12: Achou o erro?
 
 - **Na tela:** Duas linhas com erro.
 - **Interação:** Ao vivo, o ministrante roda cada linha e mostra a mensagem de erro. A plateia diz o que está errado (sem pontos).
@@ -147,7 +147,7 @@ Print("Compre!")
 print(Compre!)
 ```
 
-#### Slide 12: Atividade 1: enunciado
+#### Slide 13: Atividade 1: enunciado
 
 - **Na tela:** Escreva um programa que imprima exatamente estas duas linhas e tenha um comentário no topo. Cronômetro de 5 minutos.
 - **Interação:** Alunos fazem no compilador e enviam no sistema.
@@ -159,7 +159,7 @@ Bem-vindos ao tabuleiro Flash Clip
 Que comecem os negócios!
 ```
 
-#### Slide 13: Atividade 1: resposta e ranking
+#### Slide 14: Atividade 1: resposta e ranking
 
 - **Na tela:** Gabarito e o top 3 do sistema. Anúncio do prêmio do 1º lugar.
 
@@ -175,11 +175,11 @@ print("Que comecem os negócios!")
 
 Tempo: 5 min de explicação, 7 min para tentar e 2 min de ranking e prêmio.
 
-#### Slide 14: Atualização 2
+#### Slide 15: Atualização 2
 
 - **Na tela:** Dono do jogo: "Agora o banqueiro precisa guardar os dados de cada jogador."
 
-#### Slide 15: Variável: o envelope com etiqueta
+#### Slide 16: Variável: o envelope com etiqueta
 
 - **Na tela:** Desenho de um envelope com a etiqueta "saldo" e notas de dinheiro dentro, ao lado do código.
 - **Fala:** A variável é o envelope. A etiqueta é o nome dela e o que está dentro é o valor. O sinal de = guarda o valor no envelope. Não é o igual da matemática.
@@ -191,7 +191,7 @@ saldo = 1500
 print(saldo)
 ```
 
-#### Slide 16: Os 4 tipos da ficha do jogador
+#### Slide 17: Os 4 tipos da ficha do jogador
 
 - **Na tela:** Quatro cartas, uma por tipo: texto (str) é o nome, sempre entre aspas; inteiro (int) é o saldo; decimal (float) é o aluguel; verdadeiro ou falso (bool) diz se está preso.
 - **Fala:** Destaque dois detalhes: decimal usa ponto, não vírgula; True e False começam com letra maiúscula.
@@ -205,7 +205,7 @@ aluguel = 37.5     # float
 preso = False      # bool
 ```
 
-#### Slide 17: Ao vivo: qual é o tipo?
+#### Slide 18: Ao vivo: qual é o tipo?
 
 - **Fala:** Mostre o type() e depois compare saldo = 1500 com saldo = "1500". Parecem iguais, mas um é número e o outro é texto. "Guardem isso, vai voltar daqui a pouco."
 
@@ -219,7 +219,7 @@ saldo = "1500"
 print(type(saldo))    # <class 'str'>
 ```
 
-#### Slide 18: Atividade 2: enunciado
+#### Slide 19: Atividade 2: enunciado
 
 - **Na tela:** Crie a ficha do jogador com 4 variáveis: nome "Ana", saldo 1500, aluguel 37.5 e preso falso. Imprima cada uma, nessa ordem. Cronômetro de 7 minutos.
 - **Versão fácil:** Um slide extra, mostrado aos 3 minutos, com o esqueleto pela metade.
@@ -246,7 +246,7 @@ print(___)
 print(___)
 ```
 
-#### Slide 19: Atividade 2: resposta e ranking
+#### Slide 21: Atividade 2: resposta e ranking
 
 - **Na tela:** Gabarito, top 3 e prêmio.
 
@@ -267,11 +267,11 @@ print(preso)
 
 Tempo: 5 min de explicação, 9 min para tentar e 2 min de ranking e prêmio.
 
-#### Slide 20: Atualização 3
+#### Slide 22: Atualização 3
 
 - **Na tela:** Dono do jogo: "Quero digitar o resultado dos dados durante a partida."
 
-#### Slide 21: input: o banqueiro pergunta
+#### Slide 23: input: o banqueiro pergunta
 
 - **Fala:** O input faz o programa parar e esperar alguém digitar. O texto entre aspas é a pergunta que aparece na tela.
 
@@ -282,7 +282,7 @@ dado = input("Quanto deu o dado? ")
 print(dado)
 ```
 
-#### Slide 22: A pegadinha
+#### Slide 24: A pegadinha
 
 - **Interação:** Ao vivo, digite 3 e 4. A tela mostra 34. Pergunte à plateia: "Por que deu 34 e não 7?"
 - **Resposta:** O input sempre entrega texto. Texto mais texto junta, não soma. É o caso do saldo = "1500" de antes.
@@ -295,7 +295,7 @@ b = input("Dado 2: ")
 print(a + b)
 ```
 
-#### Slide 22b: Concatenação: juntando textos
+#### Slide 25: Concatenação: juntando textos
 
 - **Fala:** Esse + entre textos tem nome: concatenação. Ele cola um texto no outro, sem espaço, por isso o espaço vai dentro das aspas. Número não cola direto em texto: o str() transforma o 1500 em texto. Sem ele, o Python dá TypeError.
 
@@ -308,7 +308,7 @@ saldo = 1500
 print("Saldo: " + str(saldo))
 ```
 
-#### Slide 23: int(): o conversor
+#### Slide 26: int(): o conversor
 
 - **Fala:** O int() transforma o texto em número inteiro. Agora 3 + 4 dá 7.
 
@@ -320,7 +320,7 @@ b = int(input("Dado 2: "))
 print(a + b)
 ```
 
-#### Slide 24: Operadores: o caixa do banco
+#### Slide 27: Operadores: o caixa do banco
 
 - **Na tela:** Quatro linhas com situações do jogo.
 - **Fala:** Destaque que a divisão com / sempre dá decimal.
@@ -334,7 +334,7 @@ aluguel = 7 * 10       # aluguel da companhia: 70
 parte = 100 / 4        # dividir entre 4: 25.0
 ```
 
-#### Slide 25: Atividade 3: enunciado
+#### Slide 28: Atividade 3: enunciado
 
 - **Na tela:** Peça o valor dos dois dados. Mostre o total e o aluguel da companhia, que é o total vezes 10. Cronômetro de 9 minutos.
 - **Dica:** print("Total dos dados:", total) junta o texto e o número com um espaço.
@@ -346,7 +346,7 @@ Total dos dados: 7
 Aluguel da companhia: 70
 ```
 
-#### Slide 26: Atividade 3: resposta e ranking
+#### Slide 29: Atividade 3: resposta e ranking
 
 - **Na tela:** Gabarito, top 3 e prêmio.
 
@@ -365,11 +365,11 @@ print("Aluguel da companhia:", aluguel)
 
 Tempo: 7 min de explicação, atividade 4a (5 min para tentar e 2 de prêmio), explicação do elif, atividade 4b (7 para tentar e 2 de prêmio) e 5 min de margem para quem travou.
 
-#### Slide 27: Atualização 4
+#### Slide 30: Atualização 4
 
 - **Na tela:** Dono do jogo: "O banqueiro precisa decidir se o jogador pode comprar a propriedade."
 
-#### Slide 28: Comparando valores
+#### Slide 31: Comparando valores
 
 - **Na tela:** Tabela com > (maior), < (menor), == (igual), != (diferente), >= (maior ou igual) e <= (menor ou igual). Cada comparação responde True ou False.
 - **Fala:** Destaque: um = guarda valor; dois == comparam.
@@ -382,12 +382,12 @@ print(4 == 4)        # True
 print(200 >= 500)    # False
 ```
 
-#### Slide 29a: if e else: se e senão
+#### Slide 32: if e else: se e senão
 
 - **Na tela:** Duas cartas: "if = se" (faz uma pergunta; se a resposta for True, roda o bloco do if) e "else = senão" (não pergunta nada; roda quando o if deu False). Embaixo: "Se os dados forem iguais, jogue novamente. Senão, passe a vez." Sem código.
 - **Fala:** Antes do código, a ideia. Em português a gente já fala assim: se chover, levo guarda-chuva; senão, vou de boné. O if testa uma condição, aquela que vimos no slide anterior e que responde True ou False. O else é o plano B: não tem condição e só roda quando o if falhou. Sempre roda exatamente um dos dois. Leia a frase de baixo: no próximo slide ela vira código.
 
-#### Slide 29b: if / else: tirou dupla?
+#### Slide 33: if / else: tirou dupla?
 
 - **Na tela:** Diagrama com setas: uma pergunta; se for verdade, vai por um caminho; se não, pelo outro. Código ao lado.
 - **Fala:** No jogo, quem tira dois dados iguais joga de novo. Destaque os dois pontos no fim da linha e os 4 espaços de recuo. O recuo diz o que pertence a cada caminho.
@@ -403,7 +403,7 @@ else:
     print("Vez do próximo jogador")
 ```
 
-#### Slide 30: Onde está o erro?
+#### Slide 34: Onde está o erro?
 
 - **Na tela:** Código sem recuo. No clique, aparecem a saída com o IndentationError e, embaixo, "Indentação!!!" em letras grandes.
 
@@ -418,12 +418,12 @@ else:
 IndentationError: expected an indented block after 'if' statement on line 3
 ```
 
-#### Slide 30b: Indentação: o recuo manda
+#### Slide 35: Indentação: o recuo manda
 
 - **Na tela:** Depois dos dois pontos, aperte Tab: o bloco vai 4 espaços para dentro. Tudo no mesmo recuo faz parte do mesmo bloco. Voltou para a margem? Saiu do if e roda sempre. Exemplo dos dados com dois print dentro do if e um print("Fim do turno") na margem; a saída aparece no clique.
 - **Fala:** Logo depois do erro: o Python não usa chaves nem "fim", ele usa o recuo. Tudo que está 4 espaços para dentro depois dos dois pontos pertence ao if ou ao else. Mostre as duas linhas recuadas do if: as duas rodam juntas. A última linha voltou para a margem, então está fora do if e do else e roda sempre. Pergunte antes de revelar: o que sai na tela? Dica: é só apertar Tab no começo da linha que o compilador coloca os 4 espaços certinhos; muitas vezes ele já recua sozinho depois dos dois pontos.
 
-#### Slide 31: Atividade 4a: enunciado
+#### Slide 36: Atividade 4a: enunciado
 
 - **Na tela:** Peça o saldo do jogador e o preço da propriedade. Se o saldo for maior ou igual ao preço, imprima "Compra aprovada". Senão, imprima "Saldo insuficiente". Cronômetro de 5 minutos.
 
@@ -434,7 +434,7 @@ IndentationError: expected an indented block after 'if' statement on line 3
 100 e 300  ->  Saldo insuficiente
 ```
 
-#### Slide 32: Atividade 4a: resposta e ranking
+#### Slide 37: Atividade 4a: resposta e ranking
 
 - **Na tela:** Gabarito, top 3 e prêmio.
 
@@ -449,7 +449,7 @@ else:
     print("Saldo insuficiente")
 ```
 
-#### Slide 33: elif: o terceiro caminho
+#### Slide 38: elif: o terceiro caminho
 
 - **Na tela:** O mesmo diagrama, agora com três saídas: sobra dinheiro, fica zerado, não dá.
 - **Fala:** O elif é "senão, se". Ele testa uma segunda condição antes de cair no else.
@@ -465,7 +465,7 @@ else:
     ...
 ```
 
-#### Slide 34: Atividade 4b: enunciado
+#### Slide 39: Atividade 4b: enunciado
 
 - **Na tela:** Atualize o programa: se o saldo for exatamente igual ao preço, avise que o jogador vai ficar zerado. Cronômetro de 7 minutos.
 
@@ -477,7 +477,7 @@ else:
 100 e 300  ->  Saldo insuficiente
 ```
 
-#### Slide 35: Atividade 4b: resposta e ranking
+#### Slide 40: Atividade 4b: resposta e ranking
 
 - **Na tela:** Gabarito, top 3 e prêmio.
 
@@ -496,17 +496,17 @@ else:
 
 ### Recap e intervalo (75 a 80 min)
 
-#### Slide 36: O que o banqueiro já faz
+#### Slide 41: O que o banqueiro já faz
 
 - **Na tela:** Cinco módulos marcados como concluídos: boas-vindas, ficha do jogador, ler os dados, calcular aluguel, decidir a compra.
 - **Fala:** "Em 75 minutos vocês construíram um banqueiro que toma decisões."
 
-#### Slide 37: Ranking parcial
+#### Slide 42: Ranking parcial
 
 - **Na tela:** Os 5 jogadores mais ricos até agora, tirados do sistema.
 - **Interação:** Roleta: sorteio de um prêmio entre todos que acertaram alguma atividade.
 
-#### Slide 38: Intervalo
+#### Slide 43: Intervalo
 
 - **Na tela:** Cronômetro de 10 minutos e o teaser: "Na volta, o banqueiro vai jogar rodadas inteiras sozinho."
 - **Fala:** Aproveite para entregar os prêmios do Bloco 1.
@@ -517,11 +517,11 @@ else:
 
 Tempo: 6 min de explicação, atividade 5a (6 min para tentar e 2 de prêmio) e atividade 5b (7 para tentar e 2 de prêmio). Os laços são a parte mais difícil para quem nunca programou, por isso ficaram com mais tempo.
 
-#### Slide 39: Atualização 5
+#### Slide 44: Atualização 5
 
 - **Na tela:** Dono do jogo: "A partida tem várias rodadas. Ninguém quer escrever o mesmo código toda hora."
 
-#### Slide 40: Do jeito cansativo
+#### Slide 45: Do jeito cansativo
 
 - **Na tela:** Cinco prints repetidos, um embaixo do outro.
 - **Fala:** "E se a partida durar 50 rodadas?"
@@ -536,7 +536,7 @@ print("Rodada 4")
 print("Rodada 5")
 ```
 
-#### Slide 41: for: dando voltas no tabuleiro
+#### Slide 46: for: dando voltas no tabuleiro
 
 - **Na tela:** Exemplo com voltas no tabuleiro, para não entregar a resposta da atividade.
 - **Fala:** O for repete o bloco para cada número. range(1, 4) gera 1, 2 e 3: o último número não entra.
@@ -548,7 +548,7 @@ for volta in range(1, 4):
     print("Volta", volta)
 ```
 
-#### Slide 42: Atividade 5a: enunciado
+#### Slide 47: Atividade 5a: enunciado
 
 - **Na tela:** Use um for para imprimir as 5 rodadas da partida. Cronômetro de 6 minutos.
 
@@ -562,7 +562,7 @@ Rodada 4
 Rodada 5
 ```
 
-#### Slide 43: Atividade 5a: resposta e ranking
+#### Slide 48: Atividade 5a: resposta e ranking
 
 - **Na tela:** Gabarito, top 3 e prêmio.
 
@@ -573,7 +573,7 @@ for rodada in range(1, 6):
     print("Rodada", rodada)
 ```
 
-#### Slide 44: while: enquanto tiver dinheiro
+#### Slide 49: while: enquanto tiver dinheiro
 
 - **Na tela:** Exemplo de um jogador pagando aluguel até zerar.
 - **Fala:** O while repete enquanto a condição for verdadeira. Se esquecer de atualizar a variável, o laço nunca acaba: mostre ao vivo e pare com Ctrl+C.
@@ -587,7 +587,7 @@ while saldo > 0:
     saldo = saldo - 100
 ```
 
-#### Slide 45: Atividade 5b: enunciado
+#### Slide 50: Atividade 5b: enunciado
 
 - **Na tela:** O jogador foi para a prisão por 3 turnos. Use um while para contar os turnos de 1 até 3 e depois imprimir "Você está livre!". Cronômetro de 7 minutos. (A professora pediu o while subindo; o exemplo do slide 44 continua descendo.)
 
@@ -600,7 +600,7 @@ Turno na prisão: 3
 Você está livre!
 ```
 
-#### Slide 46: Atividade 5b: resposta e ranking
+#### Slide 51: Atividade 5b: resposta e ranking
 
 - **Na tela:** Gabarito, top 3 e prêmio.
 
@@ -618,12 +618,12 @@ print("Você está livre!")
 
 Tempo: 3 min de enunciado, 15 min para tentar e 5 min de ranking, prêmio maior e gabarito.
 
-#### Slide 47: Pronto para a rodada final?
+#### Slide 52: Pronto para a rodada final?
 
 - **Na tela:** Slide de impacto, com o tabuleiro inteiro.
 - **Fala:** "Agora é tudo junto: input, if, laço. Vale R$ 500 para o 1º."
 
-#### Slide 48: Boss: enunciado
+#### Slide 53: Boss: enunciado
 
 - **Na tela:** Quatro passos: 1. pergunte o nome do jogador; o saldo começa em 1500; 2. com um for, jogue 3 rodadas pedindo o preço de uma propriedade; 3. se o saldo der, desconte o preço e imprima "Comprou!"; senão, imprima "Sem dinheiro"; 4. no fim, mostre o saldo e, se tiver 500 ou mais, "Magnata!". Senão, "Cuidado com a falência". Cronômetro de 15 minutos.
 
@@ -637,7 +637,11 @@ Ana terminou com 800
 Magnata!
 ```
 
-#### Slide 49: Boss: versão com lacunas
+#### Slide 54: Boss: dicas
+
+- **Na tela:** Mostradas aos 10 minutos: comece pelo laço; o saldo começa em 1500 antes do laço; para descontar, use saldo = saldo - preco.
+
+#### Slide 55: Boss: versão com lacunas
 
 - **Na tela:** Mostrado aos 5 minutos para quem travou.
 
@@ -660,11 +664,7 @@ else:
     print("Cuidado com a falência")
 ```
 
-#### Slide 50: Boss: dicas
-
-- **Na tela:** Mostradas aos 10 minutos: comece pelo laço; o saldo começa em 1500 antes do laço; para descontar, use saldo = saldo - preco.
-
-#### Slide 51: Boss: resposta e ranking
+#### Slide 56: Boss: resposta e ranking
 
 - **Na tela:** Gabarito comentado, top 3, prêmio maior e a melhor jogada (escolhida pelos ministrantes no painel).
 
@@ -689,37 +689,37 @@ else:
 
 ### Premiação final (46 a 55 min)
 
-#### Slide 52: Ranking final
+#### Slide 57: Ranking final
 
 - **Na tela:** Os jogadores mais ricos, com o Magnata da Liga em destaque.
 
-#### Slide 53: Prêmios
+#### Slide 58: Prêmios
 
 - **Na tela:** Três momentos: Magnata da Liga, melhor jogada e o sorteio final entre todos que acertaram alguma atividade.
 - **Interação:** Chamar os vencedores para a frente. Foto do grupo.
 
-#### Slide 54: Próximos passos
+#### Slide 59: Próximos passos
 
 - **Na tela:** Tutorial oficial do Python em português (docs.python.org/pt-br/3/tutorial), o curso de Python do Curso em Vídeo no YouTube e a dica de praticar com desafios curtos.
 
-#### Slide 55: Avaliação
+#### Slide 60: Avaliação
 
 - **Na tela:** QR code do Forms de avaliação e frequência.
 - **Fala:** Dar os 10 minutos do Forms antes do coffee break.
 
-#### Slide 56: Obrigado
+#### Slide 61: Obrigado
 
 - **Na tela:** Agradecimento e contatos do grupo.
 
 ## Plano B: rodada bônus (só se sobrar tempo)
 
-Seção extra depois do Obrigado (slides 57 a 66). Cada bônus vale R$ 300, 200 e 100 no placar e chocolate para o 1º. Entra quando sobrar tempo: o bônus 1 depois do slide 26, o 2 depois do 35, o 3 e o 4 depois do 46. Para voltar ao roteiro: G, número do slide, Enter. Texto rascunhado pelo Claude para o grupo revisar.
+Seção extra depois do Obrigado (slides 62 a 71). Cada bônus vale R$ 300, 200 e 100 no placar e chocolate para o 1º. Entra quando sobrar tempo: o bônus 1 depois do slide 29, o 2 depois do 40, o 3 e o 4 depois do 51. Para voltar ao roteiro: G, número do slide, Enter. Texto rascunhado pelo Claude para o grupo revisar.
 
-#### Slide 57: Rodada bônus
+#### Slide 62: Rodada bônus
 
 - **Na tela:** "Sobrou tempo? O banqueiro abriu mais quatro rodadas valendo dinheiro."
 
-#### Slides 58 e 59: Bônus 1, o recibo (concatenação, 5 min)
+#### Slides 63 e 64: Bônus 1, o recibo (concatenação, 5 min)
 
 - **Na tela:** Pergunte o nome do jogador e o valor do aluguel. Monte o recibo juntando os textos com +. Saída digitando Ana e 70: `Recibo: Ana pagou R$ 70`.
 
@@ -729,7 +729,7 @@ aluguel = input("Aluguel: ")
 print("Recibo: " + nome + " pagou R$ " + aluguel)
 ```
 
-#### Slides 60 a 62: %, o resto da divisão, e Bônus 2, par ou ímpar (if, 5 min)
+#### Slides 65 a 67: %, o resto da divisão, e Bônus 2, par ou ímpar (if, 5 min)
 
 - **Na tela:** `print(7 % 2)` dá 1 (ímpar) e `print(8 % 2)` dá 0 (par). Depois: leia o dado; se for par, imprima "Par: joga de novo!", senão "Ímpar: passa a vez."
 
@@ -741,7 +741,7 @@ else:
     print("Ímpar: passa a vez.")
 ```
 
-#### Slides 63 e 64: Bônus 3, a tabuada (for, 6 min)
+#### Slides 68 e 69: Bônus 3, a tabuada (for, 6 min)
 
 - **Na tela:** Leia o valor do aluguel e mostre a tabuada dele, de 1 a 5 (`1 x 70 = 70` até `5 x 70 = 350`).
 
@@ -751,7 +751,7 @@ for vezes in range(1, 6):
     print(vezes, "x", aluguel, "=", vezes * aluguel)
 ```
 
-#### Slides 65 e 66: Bônus 4, o terreno (while subindo, 7 min)
+#### Slides 70 e 71: Bônus 4, o terreno (while subindo, 7 min)
 
 - **Na tela:** O jogador começa com 0 e ganha 200 a cada turno. Repita até juntar 1000 e conte os turnos.
 
@@ -774,6 +774,6 @@ print("Comprou o terreno em", turnos, "turnos!")
 - **Regras do sistema:** ignorar o texto das perguntas do input na saída; ignorar acentos, maiúsculas e espaços extras ao comparar; limite de 3 tentativas por atividade; painel que mostra o código do top 3.
 - **Plano B:** se a rede cair, vale a mão levantada e um ministrante confere o código na tela do aluno.
 - **Lab:** conferir se o VS Code com Python está instalado e ter um compilador online de reserva.
-- **Forms:** colar o link do formulário em `conteudo/config.js` (`links.forms`); o QR code do slide 55 se gera sozinho a partir dele.
+- **Forms:** colar o link do formulário em `conteudo/config.js` (`links.forms`); o QR code do slide 60 se gera sozinho a partir dele.
 - **Slides:** montar a identidade visual de tabuleiro com arte própria e aplicar este roteiro.
 - **Ensaio:** rodar todos os gabaritos antes da aula e fazer um ensaio cronometrado.
