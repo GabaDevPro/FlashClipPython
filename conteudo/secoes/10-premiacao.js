@@ -16,12 +16,12 @@ PI.secao({
       layout: "premios",
       titulo: "Prêmios",
       itens: [
-        { titulo: "Magnata da Liga" },
-        { titulo: "Melhor jogada" },
-        { titulo: "Sorteio final", texto: "entre todos que acertaram alguma atividade" }
+        { titulo: "Magnata da Liga", texto: "1 caixa de Bis" },
+        { titulo: "2º e 3º lugar", texto: "2º: meia caixa. 3º: um quarto de caixa." },
+        { titulo: "Quem acertou", texto: "1 Bis cada e sorteio na roleta" }
       ],
       roleta: true,
-      interacao: "Chamar os vencedores para a frente. Foto do grupo."
+      interacao: "Chamar os vencedores para a frente, nesta ordem: Magnata (1 caixa), 2º (meia caixa), 3º (um quarto), melhor jogada do boss (2 Bis), sorteio na roleta (2 Bis) e, por fim, 1 Bis para cada um que acertou alguma atividade, seguindo o ranking do placar (L) de cima para baixo até acabar. Foto do grupo."
     },
     {
       n: 59,
@@ -52,8 +52,8 @@ PI.secao({
           cor: "amarelo",
           marcas: [
             { nome: "Sublime Sports", instagram: "@sublime.to", logo: "assets/patrocinio/sublime.png" },
-            { nome: "Marcora", logo: "assets/patrocinio/marcora.png" },
-            { nome: "Gabi Salgados", logo: "assets/patrocinio/gabi-salgados.png" }
+            { nome: "Marcora", instagram: "@somosmarcora", logo: "assets/patrocinio/marcora.png" },
+            { nome: "Gabi Salgados", instagram: "@salgadosgabi", logo: "assets/patrocinio/gabi-salgados.png" }
           ]
         },
         {
@@ -72,7 +72,7 @@ PI.secao({
           cor: "laranja",
           marcas: [
             { nome: "Tia Renata Lanchonete", instagram: "@tiarenata_lanchonete", logo: "assets/patrocinio/tia-renata.png" },
-            { nome: "Cacau Gourmet", logo: "assets/patrocinio/cacau-gourmet.png" },
+            { nome: "Cacau Gourmet", instagram: "@cacaugourmetpalmas", logo: "assets/patrocinio/cacau-gourmet.png" },
             { nome: "Rubens Uchôa", instagram: "@rubensuchoa.oficial", logo: "assets/patrocinio/rubens-uchoa.png" },
             { nome: "Araujo & Cakes", instagram: "@arau.joscakes", logo: "assets/patrocinio/araujo-cakes.png" },
             { nome: "Alspider Club", instagram: "@alspiderclub", logo: "assets/patrocinio/alspider.png" },

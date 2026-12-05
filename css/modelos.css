@@ -261,6 +261,8 @@
 }
 .magnata { height: 700px; }
 .magnata .carta__texto { font: 900 84px/1.2 var(--fonte-titulo); white-space: pre-line; }
+.magnata .magnata__texto--longo { font-size: 58px; }
+.magnata .magnata__texto--muito-longo { font-size: 42px; }
 
 /* Intervalo */
 .slide--intervalo .cronometro { position: absolute; top: 170px; right: 96px; }

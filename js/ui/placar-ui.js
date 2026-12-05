@@ -53,6 +53,22 @@
     return b;
   }
 
+  // Quem acertou depois do top 3 ganha os pontos de acerto da atividade; o segundo clique desfaz.
+  function acaoAcerto(estado, j) {
+    if ((estado.resultados[atividadeSel] || []).indexOf(j.id) !== -1) { return null; }
+    var atividade = config.atividades[atividadeSel];
+    var marcado = ((estado.acertos || {})[atividadeSel] || []).indexOf(j.id) !== -1;
+    var valor = PI.dinheiro(atividade.acerto || 0);
+    var b = botao(marcado ? 'Acertou (' + valor + ')' : 'Acertou', function () {
+      busca = '';
+      tentar(function (s) { return PI.placar.alternarAcerto(s, atividadeSel, j.id); },
+        marcado ? 'Acerto de ' + j.nome + ' desfeito.' : j.nome + ' acertou a ' + atividade.nome + ' e ganhou ' + valor + '.');
+    }, 'placar-ui__acerto' + (marcado ? ' placar-ui__acerto--marcado' : ''));
+    b.setAttribute('aria-pressed', marcado ? 'true' : 'false');
+    b.setAttribute('data-chave', 'acerto-' + j.id);
+    return b;
+  }
+
   function linhasJogadores(estado) {
     var achados = PI.placar.buscar(estado.jogadores, busca);
     if (!achados.length) {
@@ -77,7 +93,7 @@
     marca.addEventListener('change', function () {
       tentar(function (s) { return PI.placar.marcarAcertou(s, j.id, marca.checked); });
     });
-    return el('li', 'placar-ui__linha', [nome, acaoTop3(estado, j), el('label', 'placar-ui__marca', [marca, ' acertou']),
+    return el('li', 'placar-ui__linha', [nome, acaoTop3(estado, j), acaoAcerto(estado, j), el('label', 'placar-ui__marca', [marca, ' sorteio']),
       botao('Remover', function () { tentar(function (s) { return PI.placar.removerJogador(s, j.id); }, 'Jogador removido.'); }, 'placar-ui__botao--leve')]);
   }
 
@@ -93,12 +109,14 @@
       busca = procurar.value;
       lista.replaceChildren.apply(lista, linhasJogadores(PI.loja.obter()));
     });
-    // Enter com um só resultado leva o foco ao botão do top 3: um segundo Enter confirma.
+    // Enter com um só resultado leva o foco ao botão do top 3 (ou ao Acertou, com o top 3 cheio):
+    // um segundo Enter confirma.
     procurar.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') { return; }
       e.preventDefault();
-      var botoes = lista.querySelectorAll('.placar-ui__top');
-      if (lista.children.length === 1 && botoes.length === 1) { botoes[0].focus(); }
+      if (lista.children.length !== 1) { return; }
+      var alvo = lista.querySelector('.placar-ui__top') || lista.querySelector('.placar-ui__acerto:not(.placar-ui__acerto--marcado)');
+      if (alvo) { alvo.focus(); }
     });
     var entrada = el('input', 'placar-ui__campo');
     entrada.maxLength = PI.placar.MAX_NOME;
@@ -150,7 +168,7 @@
     });
     var premios = config.atividades[atividadeSel].premios.map(PI.dinheiro).join(', ');
     return el('section', 'placar-ui__secao', [txt('h3', '', 'Top 3 da atividade'), el('div', 'placar-ui__linha', [atividade]),
-      el('div', 'placar-ui__linha', posicoes), txt('p', 'placar-ui__nota', 'Prêmios: ' + premios), el('div', 'placar-ui__linha', [salvar])]);
+      el('div', 'placar-ui__linha', posicoes), txt('p', 'placar-ui__nota', 'Prêmios: ' + premios + '. Acertou depois do top 3: ' + PI.dinheiro(config.atividades[atividadeSel].acerto || 0) + ' (' + ((estado.acertos || {})[atividadeSel] || []).length + ' até agora).'), el('div', 'placar-ui__linha', [salvar])]);
   }
 
   function secaoRanking(estado) {

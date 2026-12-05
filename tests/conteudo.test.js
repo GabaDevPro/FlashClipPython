@@ -171,8 +171,9 @@ test('o slide 60 mostra o link e o QR code do Forms, e nenhum outro slide tem QR
   assert.deepEqual(slides.filter((s) => s.qr !== undefined).map((s) => s.n), [60]);
 });
 
-test('o prêmio do 1º lugar de cada atividade é chocolate', () => {
-  assert.ok(Object.values(config.atividades).every((a) => /chocolate/i.test(a.premio)));
+test('o 1º lugar de cada atividade ganha 1 Bis e quem acerta fora do top 3 também pontua', () => {
+  assert.ok(Object.values(config.atividades).every((a) => a.premio === '1 Bis'));
+  assert.ok(Object.values(config.atividades).every((a) => a.acerto > 0 && a.acerto < a.premios[2]));
 });
 
 test('o config tem as 8 atividades, os 4 bônus do plano B e 5 ministrantes com cores diferentes', () => {

@@ -22,7 +22,9 @@
       cronometro: { alvo: primeira, duracaoMs: duracao, rodando: false, terminaEm: null, restanteMs: duracao },
       roleta: { semRepetir: true, sorteados: [] },
       melhorJogada: null,
-      som: true
+      som: true,
+      acertos: {},
+      revelado: null
     };
   }
 
@@ -64,6 +66,27 @@
     return null;
   }
 
+  // Quem acertou fora do top 3, por atividade. Opcional: placar salvo antes disso não tem o campo.
+  function erroAcertos(acertos, jogadores, atividades) {
+    if (acertos === undefined) { return null; }
+    if (!ehObjeto(acertos)) { return 'acertos inválidos'; }
+    var ids = Object.create(null);
+    jogadores.forEach(function (j) { ids[j.id] = true; });
+    var chaves = Object.keys(acertos);
+    for (var i = 0; i < chaves.length; i++) {
+      var lista = acertos[chaves[i]];
+      if (!tem(atividades, chaves[i])) { return 'atividade desconhecida nos acertos (' + chaves[i] + ')'; }
+      if (!Array.isArray(lista) || lista.length > MAX_JOGADORES || new Set(lista).size !== lista.length) { return 'lista de acertos inválida na atividade ' + chaves[i]; }
+      if (!lista.every(function (id) { return ids[id]; })) { return 'jogador inexistente nos acertos da atividade ' + chaves[i]; }
+    }
+    return null;
+  }
+
+  function erroRevelado(r) {
+    var ok = r === undefined || r === null || (Number.isInteger(r) && r >= 0 && r <= MAX_SLIDE);
+    return ok ? null : 'slide revelado inválido';
+  }
+
   function erroCronometro(c, atividades, tempos) {
     var ok = ehObjeto(c) && typeof c.alvo === 'string' && (tem(atividades, c.alvo) || tem(tempos, c.alvo)) && ehNumero(c.duracaoMs) && typeof c.rodando === 'boolean' &&
       (c.terminaEm === null || ehNumero(c.terminaEm)) && ehNumero(c.restanteMs) && c.restanteMs >= 0;
@@ -83,6 +106,8 @@
     if (e.versao !== VERSAO) { return { ok: false, erro: 'versão do placar não suportada' }; }
     var erro = erroJogadores(e.jogadores) ||
       erroResultados(e.resultados, e.jogadores, atividades) ||
+      erroAcertos(e.acertos, e.jogadores, atividades) ||
+      erroRevelado(e.revelado) ||
       (Number.isInteger(e.slide) && e.slide >= 0 && e.slide <= MAX_SLIDE ? null : 'slide inválido') ||
       erroCronometro(e.cronometro, atividades, tempos) ||
       erroRoleta(e.roleta) ||
@@ -100,6 +125,8 @@
     if (e.roleta.ultimo) { roleta.ultimo = { id: e.roleta.ultimo.id, em: e.roleta.ultimo.em }; }
     var resultados = {};
     Object.keys(e.resultados).forEach(function (a) { resultados[a] = e.resultados[a].slice(); });
+    var acertos = {};
+    Object.keys(e.acertos || {}).forEach(function (a) { acertos[a] = e.acertos[a].slice(); });
     return {
       versao: e.versao,
       slide: e.slide,
@@ -108,7 +135,9 @@
       cronometro: { alvo: c.alvo, duracaoMs: c.duracaoMs, rodando: c.rodando, terminaEm: c.terminaEm, restanteMs: c.restanteMs },
       roleta: roleta,
       melhorJogada: e.melhorJogada === undefined ? null : e.melhorJogada,
-      som: e.som
+      som: e.som,
+      acertos: acertos,
+      revelado: e.revelado === undefined ? null : e.revelado
     };
   }
 

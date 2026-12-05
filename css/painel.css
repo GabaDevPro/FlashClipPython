@@ -49,6 +49,8 @@
 textarea.placar-ui__campo { width: 100%; margin: 8px 0; resize: vertical; }
 .placar-ui__marca { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .placar-ui__busca { width: 100%; font-size: 1.15em; }
+.placar-ui__acerto { background: transparent; color: var(--cor-tinta); }
+.placar-ui__acerto--marcado { background: var(--cor-casa-verde); border-color: var(--cor-casa-verde); color: var(--cor-carta); }
 .placar-ui__posicao { padding: 4px 10px; font-weight: 700; white-space: nowrap; background: var(--cor-casa-amarelo); border: 2px solid var(--cor-tinta); }
 .placar-ui__botao {
   display: inline-flex;

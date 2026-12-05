@@ -56,7 +56,22 @@
       var lista = e.resultados[a].filter(function (x) { return x !== id; });
       if (lista.length) { resultados[a] = lista; }
     });
-    return Object.assign({}, e, { jogadores: e.jogadores.filter(function (j) { return j.id !== id; }), resultados: resultados });
+    return Object.assign({}, e, {
+      jogadores: e.jogadores.filter(function (j) { return j.id !== id; }),
+      resultados: resultados,
+      acertos: semIds(e.acertos, [id])
+    });
+  }
+
+  // Tira os ids das listas de acerto (de todas, ou só de uma atividade); lista que fica vazia some.
+  function semIds(acertos, ids, soAtividade) {
+    var novo = {};
+    Object.keys(acertos || {}).forEach(function (a) {
+      var mexe = !soAtividade || a === soAtividade;
+      var lista = mexe ? acertos[a].filter(function (x) { return ids.indexOf(x) === -1; }) : acertos[a];
+      if (lista.length) { novo[a] = lista.slice(); }
+    });
+    return novo;
   }
 
   function registrarTop3(e, atividade, ids) {
@@ -68,7 +83,17 @@
     });
     var resultados = Object.assign({}, e.resultados);
     if (lista.length) { resultados[atividade] = lista; } else { delete resultados[atividade]; }
-    return Object.assign({}, e, { resultados: resultados });
+    return Object.assign({}, e, { resultados: resultados, acertos: semIds(e.acertos, lista, atividade) });
+  }
+
+  // Quem acertou fora do top 3: entra (ou sai, no segundo clique) da lista de acertos da atividade.
+  function alternarAcerto(e, atividade, id) {
+    if (!e.jogadores.some(function (j) { return j.id === id; })) { throw new Error('Esse jogador não existe no placar.'); }
+    if ((e.resultados[atividade] || []).indexOf(id) !== -1) { throw new Error('Esse jogador já está no top 3 desta atividade.'); }
+    var atuais = (e.acertos || {})[atividade] || [];
+    var acertos = semIds(e.acertos, [id], atividade);
+    if (atuais.indexOf(id) === -1) { acertos[atividade] = atuais.concat([id]); }
+    return Object.assign({}, e, { acertos: acertos });
   }
 
   function ranking(e, atividades) {
@@ -84,8 +109,18 @@
         if (pos === 0) { porId[id].primeiros += 1; }
       });
     });
+    Object.keys(e.acertos || {}).forEach(function (a) {
+      var valor = Object.prototype.hasOwnProperty.call(atividades, a) ? (atividades[a].acerto || 0) : 0;
+      e.acertos[a].forEach(function (id) { if (porId[id]) { porId[id].total += valor; } });
+    });
     contas.sort(function (a, b) { return b.total - a.total || b.primeiros - a.primeiros || a.ordem - b.ordem; });
-    return contas.map(function (c, i) { return Object.assign({}, c, { posicao: i + 1 }); });
+    // Empate em dinheiro e em 1ºs lugares divide a posição (1, 1, 3); a ordem de cadastro só arruma a lista.
+    var posicao = 0;
+    return contas.map(function (c, i) {
+      var anterior = contas[i - 1];
+      if (!anterior || anterior.total !== c.total || anterior.primeiros !== c.primeiros) { posicao = i + 1; }
+      return Object.assign({}, c, { posicao: posicao });
+    });
   }
 
   function top3(e, atividade, atividades) {
@@ -100,6 +135,7 @@
   function candidatosSorteio(e) {
     var premiados = {};
     Object.keys(e.resultados).forEach(function (a) { e.resultados[a].forEach(function (id) { premiados[id] = true; }); });
+    Object.keys(e.acertos || {}).forEach(function (a) { e.acertos[a].forEach(function (id) { premiados[id] = true; }); });
     return e.jogadores
       .filter(function (j) { return j.acertou || premiados[j.id]; })
       .slice()
@@ -150,7 +186,7 @@
     MAX_NOME: MAX_NOME, adicionarJogador: adicionarJogador, renomearJogador: renomearJogador, marcarAcertou: marcarAcertou,
     removerJogador: removerJogador, registrarTop3: registrarTop3, ranking: ranking, top3: top3,
     candidatosSorteio: candidatosSorteio, marcarPorLista: marcarPorLista, inscrever: inscrever,
-    buscar: buscar, entrarNoTop3: entrarNoTop3
+    buscar: buscar, entrarNoTop3: entrarNoTop3, alternarAcerto: alternarAcerto
   };
 
   raiz.PI = raiz.PI || {};

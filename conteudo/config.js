@@ -1,18 +1,18 @@
 PI.config = {
   titulo: "Python Imobiliário",
   atividades: {
-    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "2":    { nome: "Atividade 2",  minutos: 7,  premios: [300, 200, 100], premio: "chocolate" },
-    "3":    { nome: "Atividade 3",  minutos: 9,  premios: [300, 200, 100], premio: "chocolate" },
-    "4a":   { nome: "Atividade 4a", minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "4b":   { nome: "Atividade 4b", minutos: 7,  premios: [300, 200, 100], premio: "chocolate" },
-    "5a":   { nome: "Atividade 5a", minutos: 6,  premios: [300, 200, 100], premio: "chocolate" },
-    "5b":   { nome: "Atividade 5b", minutos: 7,  premios: [300, 200, 100], premio: "chocolate" },
-    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], premio: "chocolate" },
-    "b1":   { nome: "Bônus 1",      minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "b2":   { nome: "Bônus 2",      minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "b3":   { nome: "Bônus 3",      minutos: 6,  premios: [300, 200, 100], premio: "chocolate" },
-    "b4":   { nome: "Bônus 4",      minutos: 7,  premios: [300, 200, 100], premio: "chocolate" }
+    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "2":    { nome: "Atividade 2",  minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "3":    { nome: "Atividade 3",  minutos: 9,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "4a":   { nome: "Atividade 4a", minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "4b":   { nome: "Atividade 4b", minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "5a":   { nome: "Atividade 5a", minutos: 6,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "5b":   { nome: "Atividade 5b", minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], acerto: 50,  premio: "1 Bis" },
+    "b1":   { nome: "Bônus 1",      minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "b2":   { nome: "Bônus 2",      minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "b3":   { nome: "Bônus 3",      minutos: 6,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "b4":   { nome: "Bônus 4",      minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" }
   },
   tempos: { intervalo: 10 },
   cronograma: [

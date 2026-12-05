@@ -156,6 +156,49 @@ test('entrar no top 3 coloca o jogador na próxima posição da atividade', () =
   assert.throws(() => pl.entrarNoTop3(e, '1', 'j4'), /completo/);
 });
 
+const COM_ACERTO = Object.assign({}, ATIVIDADES, {
+  '1': { premios: [300, 200, 100], acerto: 50 }, boss: { premios: [500, 300, 100], acerto: 100 }
+});
+
+test('quem acerta fora do top 3 ganha os pontos de acerto da atividade', () => {
+  let e = comJogadores(['Ana', 'Bruno', 'Carla', 'Diego', 'Elisa']);
+  e = pl.registrarTop3(e, '1', ['j1', 'j2', 'j3']);
+  e = pl.alternarAcerto(e, '1', 'j4');
+  e = pl.alternarAcerto(e, 'boss', 'j4');
+  const r = pl.ranking(e, COM_ACERTO);
+  const total = (id) => r.find((x) => x.id === id).total;
+  assert.equal(total('j4'), 50 + 100);
+  assert.equal(total('j5'), 0);
+  assert.deepEqual(pl.candidatosSorteio(e).map((j) => j.id), ['j1', 'j2', 'j3', 'j4']);
+});
+
+test('alternar acerto tira na segunda vez e recusa quem já está no top 3 da atividade', () => {
+  let e = comJogadores(['Ana', 'Bruno']);
+  e = pl.registrarTop3(e, '1', ['j1']);
+  assert.throws(() => pl.alternarAcerto(e, '1', 'j1'), /top 3/);
+  e = pl.alternarAcerto(e, '1', 'j2');
+  assert.deepEqual(e.acertos, { '1': ['j2'] });
+  e = pl.alternarAcerto(e, '1', 'j2');
+  assert.deepEqual(e.acertos, {});
+});
+
+test('subir para o top 3 tira o acerto simples da mesma atividade, e remover o jogador limpa os acertos', () => {
+  let e = comJogadores(['Ana', 'Bruno']);
+  e = pl.alternarAcerto(e, '1', 'j1');
+  e = pl.alternarAcerto(e, '2', 'j1');
+  e = pl.entrarNoTop3(e, '1', 'j1');
+  assert.deepEqual(e.acertos, { '2': ['j1'] });
+  e = pl.removerJogador(e, 'j1');
+  assert.deepEqual(e.acertos, {});
+});
+
+test('empate em dinheiro e em 1ºs lugares divide a mesma posição', () => {
+  let e = comJogadores(['Ana', 'Bruno', 'Carla']);
+  e = pl.registrarTop3(e, '1', ['j1', 'j2']);
+  e = pl.registrarTop3(e, '2', ['j2', 'j1']);
+  assert.deepEqual(pl.ranking(e, ATIVIDADES).map((x) => [x.nome, x.posicao]), [['Ana', 1], ['Bruno', 1], ['Carla', 3]]);
+});
+
 test('adicionar recusa nome com caractere de controle ou de direção de texto', () => {
   assert.throws(() => pl.adicionarJogador(vazio(), 'Ana‮'), /caractere/);
   assert.throws(() => pl.adicionarJogador(vazio(), 'A​na'), /caractere/);

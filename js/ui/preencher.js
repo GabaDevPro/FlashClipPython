@@ -7,6 +7,9 @@
   var TOP_PARCIAL = 5;
   // Nome completo de inscrito passa disso e quebraria em 3 linhas no cartão do top 3.
   var NOME_LONGO = 22;
+  // Carta do Magnata (slide 57): nome comprido ou empate diminuem a letra para caber na carta.
+  var MAGNATA_LONGO = 18;
+  var MAGNATA_MUITO_LONGO = 40;
 
   function dinheiro(valor) {
     return 'R$ ' + Number(valor).toLocaleString('pt-BR');
@@ -41,8 +44,14 @@
     if (!ranking.length) { return; }
     var final = lista.getAttribute('data-ranking') === 'final';
     var corpo = no.querySelector('[data-magnata] .carta__corpo');
-    if (final && corpo) { corpo.replaceChildren(P.txt('p', 'carta__texto', ranking[0].nome + '\n' + dinheiro(ranking[0].total))); }
-    var mostrar = final ? ranking.slice(1, 1 + TOP_PARCIAL) : ranking.slice(0, TOP_PARCIAL);
+    // Empate no 1º lugar: a carta do Magnata mostra todos os empatados, para o grupo desempatar na hora.
+    var lideres = ranking.filter(function (r) { return r.posicao === 1; });
+    var textoLider = (lideres.length > 1 ? 'Empate: ' : '') + lideres.map(function (r) { return r.nome; }).join(' e ');
+    if (final && corpo) {
+      var tamanho = textoLider.length > MAGNATA_MUITO_LONGO ? ' magnata__texto--muito-longo' : (textoLider.length > MAGNATA_LONGO ? ' magnata__texto--longo' : '');
+      corpo.replaceChildren(P.txt('p', 'carta__texto' + tamanho, textoLider + '\n' + dinheiro(ranking[0].total)));
+    }
+    var mostrar = final ? ranking.slice(lideres.length, lideres.length + TOP_PARCIAL) : ranking.slice(0, TOP_PARCIAL);
     lista.replaceChildren.apply(lista, mostrar.map(linha));
   }
 
