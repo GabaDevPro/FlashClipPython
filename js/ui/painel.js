@@ -20,8 +20,74 @@
   function ir(indice) {
     var novo = PI.navegacao.limitar(indice, slides.length);
     PI.loja.atualizar(function (e) {
-      return PI.cronometroUi.aoEntrar(Object.assign({}, e, { slide: novo }), slides[novo], config);
+      var revelado = novo === e.slide ? e.revelado : null;
+      return PI.cronometroUi.aoEntrar(Object.assign({}, e, { slide: novo, revelado: revelado }), slides[novo], config);
     });
+  }
+
+  // Slide com saída escondida: o primeiro "próximo" revela no projetor, o segundo troca de slide.
+  function avancar() {
+    var i = indiceAtual();
+    if (slides[i].revelarSaida && PI.loja.obter().revelado !== i) {
+      PI.loja.atualizar(function (e) { return Object.assign({}, e, { revelado: i }); });
+      return;
+    }
+    ir(i + 1);
+  }
+
+  function alternarSom() {
+    PI.loja.atualizar(function (e) { return Object.assign({}, e, { som: !e.som }); });
+  }
+
+  // Horário de início da aula: o do config, ou o que o apresentador marcou no botão "Aula começou agora".
+  var CHAVE_INICIO = 'pi:inicio';
+  function inicioAula() {
+    try {
+      var salvo = raiz.localStorage.getItem(CHAVE_INICIO);
+      if (salvo && /^([01]\d|2[0-3]):[0-5]\d$/.test(salvo)) { return salvo; }
+    } catch (erro) {
+      console.error('Não deu para ler o início da aula:', erro.message);
+    }
+    return config.aula.inicio;
+  }
+
+  function marcarInicioAgora() {
+    var hora = PI.cronograma.hora(new Date());
+    try {
+      raiz.localStorage.setItem(CHAVE_INICIO, hora);
+      PI.loja.avisar('Início da aula marcado às ' + hora + '.');
+    } catch (erro) {
+      console.error('Não deu para salvar o início da aula:', erro.message);
+      PI.loja.avisar('Não deu para salvar o horário de início.', 'erro');
+    }
+    desenhar();
+  }
+
+  // Pede para a janela principal tocar o aviso; ela responde se o som saiu ou se ainda está bloqueado.
+  var pedidoSom = null;
+  function testarSom() {
+    pedidoSom = Date.now();
+    try {
+      raiz.localStorage.setItem('pi:som:pedido', String(pedidoSom));
+      PI.loja.avisar('Testando o som do projetor...');
+    } catch (erro) {
+      console.error('Não deu para pedir o teste de som:', erro.message);
+      PI.loja.avisar('Não deu para testar o som.', 'erro');
+    }
+  }
+
+  function aoResponderSom(e) {
+    if (e.key !== 'pi:som:resposta' || !e.newValue) { return; }
+    var r;
+    try {
+      r = JSON.parse(e.newValue);
+    } catch (erro) {
+      console.error('Resposta do teste de som estragada:', erro.message);
+      return;
+    }
+    if (!r || r.pedido !== pedidoSom) { return; }
+    PI.loja.avisar(r.ok ? 'O som tocou na janela do projetor. Se não ouviu, confira a saída de áudio do Windows.' :
+      'Som bloqueado: clique uma vez na janela do projetor e teste de novo.', r.ok ? undefined : 'erro');
   }
 
   function mudarCronometro(transformar) {
@@ -87,9 +153,9 @@
       botao(c.rodando ? 'Pausar (C)' : 'Iniciar (C)', function () { mudarCronometro(PI.cronometro.alternar); }),
       botao('+1 min (M)', function () { mudarCronometro(PI.cronometro.mais1); }, 'placar-ui__botao--leve'),
       botao('Zerar (Z)', function () { mudarCronometro(PI.cronometro.zerar); }, 'placar-ui__botao--leve'),
-      botao(estado.som ? 'Som ligado (S)' : 'Som desligado (S)', function () {
-        PI.loja.atualizar(function (e) { return Object.assign({}, e, { som: !e.som }); });
-      }, 'placar-ui__botao--leve')
+      botao(estado.som ? 'Som ligado (S)' : 'Som desligado (S)', alternarSom, 'placar-ui__botao--leve'),
+      botao('Testar som do projetor', testarSom, 'placar-ui__botao--leve'),
+      botao('Aula começou agora (início: ' + inicioAula() + ')', marcarInicioAgora, 'placar-ui__botao--leve')
     ])]);
   }
 
@@ -130,7 +196,7 @@
           el('div', 'painel__linha-proximo', [
             miniatura(slides[i + 1], ESCALA_PROXIMO, 'Próximo'),
             el('div', 'painel__nav', [
-              el('div', 'placar-ui__linha', [botao('Anterior', function () { ir(i - 1); }), botao('Próximo', function () { ir(i + 1); })]),
+              el('div', 'placar-ui__linha', [botao('Anterior', function () { ir(i - 1); }), botao('Próximo', avancar)]),
               irPara(),
               botao('Placar (L)', function () { PI.placarUi.abrir(slide.atividade); }, 'placar-ui__botao--leve'),
               botao('OneCompiler com a cola (O)', function () { PI.aoVivoUi.alternar(); })
@@ -146,7 +212,7 @@
 
   function atualizarRelogio() {
     var agora = new Date();
-    var minuto = PI.cronograma.minutosDesde(config.aula.inicio, agora);
+    var minuto = PI.cronograma.minutosDesde(inicioAula(), agora);
     var linha = PI.cronograma.linhaDoTempo(config.cronograma);
     var slide = slides[indiceAtual()];
     var secao = secoes.filter(function (s) { return s.id === slide.secaoId; })[0];
@@ -181,10 +247,11 @@
     if (e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) { return; }
     var r = PI.navegacao.interpretarTecla(e.key, null);
     var acoes = {
-      proximo: function () { ir(indiceAtual() + 1); },
+      proximo: avancar,
       anterior: function () { ir(indiceAtual() - 1); },
       inicio: function () { ir(0); },
       fim: function () { ir(slides.length - 1); },
+      som: alternarSom,
       cronometro: function () { mudarCronometro(PI.cronometro.alternar); },
       mais1: function () { mudarCronometro(PI.cronometro.mais1); },
       zerar: function () { mudarCronometro(PI.cronometro.zerar); },
@@ -209,6 +276,7 @@
     PI.loja.ouvir(function () { if (!PI.placarUi.aberto()) { desenhar(); } });
     PI.cronometroUi.iniciar({ semSom: true });
     document.addEventListener('keydown', aoTeclar);
+    raiz.addEventListener('storage', aoResponderSom);
     raiz.setInterval(atualizarRelogio, RELOGIO_MS);
     desenhar();
   }

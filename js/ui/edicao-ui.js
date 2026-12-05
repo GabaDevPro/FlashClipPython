@@ -79,9 +79,12 @@
 
   function slideAtual() { return lista[indiceAtual()]; }
 
+  // Entrar pede confirmação (um E sem querer recarrega a página no meio da aula); sair não pergunta.
   function alternar() {
+    var saindo = ativo();
+    if (!saindo && !raiz.confirm('Entrar no modo edição? A página vai recarregar e sair da tela cheia.')) { return; }
     try {
-      if (ativo()) { raiz.sessionStorage.removeItem(MARCA_EDITANDO); } else { raiz.sessionStorage.setItem(MARCA_EDITANDO, '1'); }
+      if (saindo) { raiz.sessionStorage.removeItem(MARCA_EDITANDO); } else { raiz.sessionStorage.setItem(MARCA_EDITANDO, '1'); }
     } catch (erro) {
       console.error('sessionStorage indisponível para o modo edição:', erro.message);
       avisar('O navegador bloqueou o modo edição.', 'erro');

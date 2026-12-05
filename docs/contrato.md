@@ -79,8 +79,8 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 PI.config = {
   titulo: "Python Imobiliário",
   atividades: {
-    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], premio: "chocolate" }
+    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], acerto: 50, premio: "1 Bis" },
+    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], acerto: 50, premio: "1 Bis" }
   },
   tempos: { intervalo: 10 },
   cronograma: [ { bloco: 1, inicioMin: 0, fimMin: 7, etapa: "Abertura" } ],
@@ -91,7 +91,7 @@ PI.config = {
 };
 ```
 
-`premios` são os pontos em dinheiro fictício do ranking; `premio` é o prêmio físico do 1º lugar (chocolate). Link vazio mostra "link pendente". Foto vazia desenha o peão na cor do ministrante. Os slides `ministrantes` (2) e `encerramento` (56) mostram os nomes de `ministrantes` direto do config, sem repetir na seção. `inscritos` é a lista de nomes da organização (sem telefone): com o placar vazio, eles entram sozinhos ao abrir (`PI.placar.inscrever`), e "Zerar partida" volta para essa lista. No telão o ranking só mostra quem já ganhou dinheiro.
+`premios` são os pontos em dinheiro fictício do top 3; `acerto` é o que ganha cada um que acerta depois do top 3; `premio` é o prêmio físico do 1º lugar (1 Bis). Link vazio mostra "link pendente". Foto vazia desenha o peão na cor do ministrante. Os slides `ministrantes` (2) e `encerramento` (56) mostram os nomes de `ministrantes` direto do config, sem repetir na seção. `inscritos` é a lista de nomes da organização (sem telefone): com o placar vazio, eles entram sozinhos ao abrir (`PI.placar.inscrever`), e "Zerar partida" volta para essa lista. No telão o ranking só mostra quem já ganhou dinheiro.
 
 ## 6. Estado (localStorage, chave `pi:estado:v1`)
 
@@ -110,9 +110,13 @@ PI.config = {
   },
   roleta: { semRepetir: true, sorteados: ["j3"] },
   melhorJogada: null,              // id do jogador
-  som: true
+  som: true,
+  acertos: { "1": ["j4", "j5"] },  // quem acertou depois do top 3, por atividade (vale `acerto` do config)
+  revelado: null                   // índice do slide com a saída escondida já revelada (31, 34 e 35)
 }
 ```
+
+`acertos` e `revelado` são opcionais na leitura: placar salvo antes deles carrega com `{}` e `null`. `jogadores[].acertou` é a marca manual "sorteio" do placar; o sorteio vale para quem tem a marca, está em algum top 3 ou em `acertos`. No ranking, empate em dinheiro e em 1ºs lugares divide a posição (1, 1, 3).
 
 - Funções de `js/logica/` recebem o estado e devolvem um novo, sem mutação.
 - O restante do cronômetro rodando é sempre `terminaEm - agora`.
@@ -128,8 +132,12 @@ As duas janelas (`index.html` e `apresentador.html`) leem e escrevem o mesmo est
 - Só a janela principal toca o aviso sonoro do cronômetro; a roleta anima só na principal.
 - `estado.roleta.ultimo` (`{ id, em }`) marca o último sorteio; a principal anima quando `em` muda.
 - `estado.melhorJogada` guarda o id escolhido no painel e aparece no slide 51.
+- `estado.revelado`: o "próximo" (principal ou painel) num slide com `revelarSaida` primeiro grava o índice aqui, e a principal mostra a saída; o segundo troca de slide, e trocar de slide volta para `null`.
+- Teste de som: o painel grava `pi:som:pedido` (horário em ms); a principal toca o aviso, se o áudio já foi liberado por um clique ou tecla nela, e responde em `pi:som:resposta` com `{ pedido, ok }`.
+- `pi:inicio` (`"HH:MM"`, só no painel) é o horário marcado no botão "Aula começou agora"; sem ele, vale `config.aula.inicio`.
+- Placar salvo inválido é copiado para `pi:estado:v1:invalido` antes de ser trocado pelo inicial.
 
-Teclas da janela principal: setas, Page Up/Down, espaço, Home/End, G + número, F, ?, C (cronômetro), M (+1 min), Z (zerar), S (som), L (placar), R (roleta), P (painel). O painel aceita as mesmas, menos F, ? e P.
+Teclas da janela principal: setas, Page Up/Down, espaço, Home/End, G + número, F, ?, C (cronômetro), M (+1 min), Z (zerar), S (som), L (placar), R (roleta), P (painel). O painel aceita as mesmas, menos F, ? e P. E pede confirmação antes de entrar no modo edição; R durante o giro é recusado.
 
 ## 8. Modo ao vivo (tecla O)
 

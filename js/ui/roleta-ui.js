@@ -8,6 +8,7 @@
 
   var PI = raiz.PI;
   var DURACAO_MS = 5200;
+  var FOLGA_MS = 500;
   var VOLTAS = 7;
   var FATIAS = 8;
   var CONFETES = 28;
@@ -25,9 +26,25 @@
     return j ? j.nome : '';
   }
 
+  // Na principal, o quadro pendente diz se a roda está girando. O painel não anima: ali conta o tempo
+  // desde o último sorteio, com uma folga para o atraso entre as janelas.
+  function giroEmAndamento(estado) {
+    if (quadroPendente !== null) { return true; }
+    if (reduzirMovimento()) { return false; }
+    var ultimo = estado.roleta.ultimo;
+    if (!ultimo) { return false; }
+    var decorrido = Date.now() - ultimo.em;
+    return decorrido >= 0 && decorrido < DURACAO_MS + FOLGA_MS;
+  }
+
   function sortearAgora() {
     prepararAudio();
     var estado = PI.loja.obter();
+    // Um sorteio novo no meio do giro trocaria o vencedor antes de ele aparecer.
+    if (giroEmAndamento(estado)) {
+      PI.loja.avisar('A roleta ainda está girando.', 'erro');
+      return;
+    }
     var candidatos = PI.placar.candidatosSorteio(estado).map(function (j) { return j.id; });
     var r = PI.roleta.sortear(candidatos, estado.roleta, Math.random, Date.now());
     if (!r.ok) {
@@ -43,7 +60,8 @@
 
   // ---------- som (respeita a tecla S) ----------
 
-  // Só toca depois de um gesto nesta janela (regra dos navegadores); sorteio vindo do painel fica mudo.
+  // Só toca depois de um gesto nesta janela (regra dos navegadores). Por isso iniciar libera o áudio no
+  // primeiro clique ou tecla: assim o sorteio vindo do painel também tem som na janela principal.
   function prepararAudio() {
     var Contexto = raiz.AudioContext || raiz.webkitAudioContext;
     if (!Contexto) { return; }
@@ -206,6 +224,8 @@
   function iniciar() {
     var u = PI.loja.obter().roleta.ultimo;
     vistoEm = u ? u.em : 0;
+    document.addEventListener('keydown', prepararAudio, true);
+    document.addEventListener('pointerdown', prepararAudio, true);
   }
 
   PI.roletaUi = { iniciar: iniciar, sortearAgora: sortearAgora, aoMudar: aoMudar, nomeDe: nomeDe };

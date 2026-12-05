@@ -5,6 +5,8 @@
   var PI = raiz.PI;
   var TICK_MS = 200;
   var NOTAS = [0, 0.35, 0.7];
+  var CHAVE_SOM_PEDIDO = 'pi:som:pedido';
+  var CHAVE_SOM_RESPOSTA = 'pi:som:resposta';
   var audio = null;
   var ultimo = { chave: null, restante: 0 };
   var comSom = true;
@@ -78,22 +80,59 @@
     return restante;
   }
 
+  // O aviso só toca com o mostrador deste cronômetro no slide da janela principal.
+  function mostradorNaTela(alvo) {
+    var mostradores = document.querySelectorAll('[data-cronometro]');
+    for (var i = 0; i < mostradores.length; i++) {
+      if (mostradores[i].getAttribute('data-alvo') === alvo) { return true; }
+    }
+    return false;
+  }
+
   function tick() {
     var estado = PI.loja.obter();
     var c = estado.cronometro;
     var restante = atualizarMostradores(c, Date.now());
     var chave = c.alvo + ':' + c.terminaEm;
-    if (comSom && c.rodando && chave === ultimo.chave && ultimo.restante > 0 && restante === 0 && estado.som) { tocarAviso(); }
+    var acabouAgora = c.rodando && chave === ultimo.chave && ultimo.restante > 0 && restante === 0;
+    if (comSom && acabouAgora && estado.som && mostradorNaTela(c.alvo)) { tocarAviso(); }
     ultimo = { chave: chave, restante: restante };
+  }
+
+  // ---------- teste de som pedido pelo painel ----------
+
+  function audioLiberado() { return !!audio && audio.state === 'running'; }
+
+  function gravarRespostaDeSom(resposta) {
+    try {
+      raiz.localStorage.setItem(CHAVE_SOM_RESPOSTA, JSON.stringify(resposta));
+    } catch (erro) {
+      console.error('Não deu para responder ao teste de som do painel:', erro.message);
+    }
+  }
+
+  // O painel grava em pi:som:pedido o horário do pedido; a principal toca o aviso e responde se o áudio está liberado.
+  function aoPedirTesteDeSom(e) {
+    if (e.key !== CHAVE_SOM_PEDIDO || e.newValue === null) { return; }
+    var pedido = Number(e.newValue);
+    if (!isFinite(pedido)) {
+      console.error('Pedido de teste de som fora do formato, ignorado:', e.newValue);
+      return;
+    }
+    var ok = audioLiberado();
+    if (ok) { tocarAviso(); }
+    gravarRespostaDeSom({ pedido: pedido, ok: ok });
   }
 
   function iniciar(opcoes) {
     comSom = !(opcoes && opcoes.semSom);
     document.addEventListener('keydown', prepararAudio, true);
     document.addEventListener('pointerdown', prepararAudio, true);
+    // Só a janela principal (a que toca) responde ao teste de som.
+    if (comSom) { raiz.addEventListener('storage', aoPedirTesteDeSom); }
     raiz.setInterval(tick, TICK_MS);
     tick();
   }
 
-  PI.cronometroUi = { iniciar: iniciar, aoEntrar: aoEntrar, alvoDoSlide: alvoDoSlide, tick: tick };
+  PI.cronometroUi = { iniciar: iniciar, aoEntrar: aoEntrar, alvoDoSlide: alvoDoSlide, tick: tick, audioLiberado: audioLiberado };
 })(window);
