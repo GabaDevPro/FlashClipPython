@@ -116,10 +116,18 @@
     return { estado: estado, desconhecidos: desconhecidos };
   }
 
+  // Cadastra a lista de inscritos do config; quem já está no placar (mesmo nome) fica como está.
+  function inscrever(e, nomes) {
+    return nomes.reduce(function (estado, nome) {
+      var jaTem = estado.jogadores.some(function (j) { return normalizar(j.nome) === normalizar(nome); });
+      return jaTem ? estado : adicionarJogador(estado, nome);
+    }, e);
+  }
+
   var api = {
     MAX_NOME: MAX_NOME, adicionarJogador: adicionarJogador, renomearJogador: renomearJogador, marcarAcertou: marcarAcertou,
     removerJogador: removerJogador, registrarTop3: registrarTop3, ranking: ranking, top3: top3,
-    candidatosSorteio: candidatosSorteio, marcarPorLista: marcarPorLista
+    candidatosSorteio: candidatosSorteio, marcarPorLista: marcarPorLista, inscrever: inscrever
   };
 
   raiz.PI = raiz.PI || {};

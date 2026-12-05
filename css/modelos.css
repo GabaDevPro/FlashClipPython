@@ -224,6 +224,7 @@
 .top3__carta--3 .top3__posicao { background: var(--cor-casa-laranja); }
 .top3__nome { margin: auto 24px; text-align: center; font: var(--texto-destaque); font-size: 48px; line-height: 1.15; }
 .top3__valor { margin-bottom: 30px; font: 700 72px/1 var(--fonte-titulo); }
+.top3__nome--longo { font-size: 36px; }
 .slide--resposta-longa .resposta__grade { grid-template-columns: 1060px 1fr; }
 .slide--resposta-longa .top3 { position: static; flex-direction: column; gap: 18px; width: 100%; }
 .slide--resposta-longa .top3__carta { width: 100%; height: 132px; flex-direction: row; }
@@ -291,6 +292,48 @@
 .integrantes li { font: var(--texto-corpo); font-size: 38px; line-height: 1.6; }
 .encerramento__peoes { position: absolute; right: 120px; bottom: 90px; display: flex; gap: 20px; }
 .slide--encerramento > .nota { position: absolute; right: 200px; top: 220px; transform: rotate(6deg); }
+
+/* Patrocinadores (slide 61): uma linha por cota, a etiqueta da cota à esquerda */
+.patrocinio { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
+.patrocinio__cota { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: stretch; }
+.patrocinio__rotulo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--borda-tinta) solid var(--cor-tinta);
+  border-radius: var(--raio-carta);
+  font: var(--texto-rotulo);
+  font-size: 34px;
+  letter-spacing: var(--espacamento-rotulo);
+  text-transform: uppercase;
+  color: var(--cor-tinta);
+}
+.patrocinio__rotulo--amarelo { background: var(--cor-casa-amarelo); }
+.patrocinio__rotulo--celeste { background: var(--cor-casa-celeste); }
+.patrocinio__rotulo--laranja { background: var(--cor-casa-laranja); }
+.patrocinio__marcas { display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; }
+.patrocinio__marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
+  padding: 0 24px;
+  background: var(--cor-carta);
+  border: var(--borda-tinta) solid var(--cor-tinta);
+  border-radius: var(--raio-carta);
+}
+.patrocinio__nome { min-width: 0; overflow-wrap: anywhere; font: var(--texto-destaque); }
+.patrocinio__logo { display: block; width: auto; }
+.patrocinio__cota--ouro .patrocinio__marca { min-height: 150px; }
+.patrocinio__cota--ouro .patrocinio__nome { font-size: 72px; }
+.patrocinio__cota--prata .patrocinio__marcas { grid-template-columns: repeat(2, 1fr); }
+.patrocinio__cota--prata .patrocinio__marca { min-height: 120px; }
+.patrocinio__cota--prata .patrocinio__nome { font-size: 50px; }
+.patrocinio__cota--bronze .patrocinio__marcas { grid-template-columns: repeat(3, 1fr); }
+.patrocinio__cota--bronze .patrocinio__marca { min-height: 92px; justify-content: flex-start; }
+.patrocinio__cota--bronze .patrocinio__nome { font-size: 32px; }
+.patrocinio__cota--bronze .patrocinio__logo { height: 62px; }
 
 /* Linhas do ranking ligadas ao placar */
 .ranking__linha {

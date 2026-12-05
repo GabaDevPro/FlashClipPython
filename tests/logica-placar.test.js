@@ -121,6 +121,21 @@ test('ranking e top 3 ignoram atividade que não é do config, mesmo com nome he
   assert.deepEqual(pl.top3(e, 'constructor', ATIVIDADES).map((x) => x.valor), [0]);
 });
 
+test('inscrever cadastra os inscritos na ordem da lista, sem alterar o estado anterior', () => {
+  const antes = vazio();
+  const depois = pl.inscrever(antes, ['Ana Paula', '  Bruno  ', 'Carla']);
+  assert.equal(antes.jogadores.length, 0);
+  assert.deepEqual(depois.jogadores.map((j) => [j.id, j.nome, j.ordem]), [['j1', 'Ana Paula', 1], ['j2', 'Bruno', 2], ['j3', 'Carla', 3]]);
+});
+
+test('inscrever pula quem já está no placar e mantém jogadores e resultados', () => {
+  let e = comJogadores(['Diego', 'bruno']);
+  e = pl.registrarTop3(e, '1', ['j1']);
+  const depois = pl.inscrever(e, ['Bruno', 'Carla', 'carla ']);
+  assert.deepEqual(depois.jogadores.map((j) => j.nome), ['Diego', 'bruno', 'Carla']);
+  assert.deepEqual(depois.resultados, { '1': ['j1'] });
+});
+
 test('adicionar recusa nome com caractere de controle ou de direção de texto', () => {
   assert.throws(() => pl.adicionarJogador(vazio(), 'Ana‮'), /caractere/);
   assert.throws(() => pl.adicionarJogador(vazio(), 'A​na'), /caractere/);

@@ -152,10 +152,10 @@
       botao('Exportar placar', exportar),
       el('label', 'placar-ui__botao', ['Importar placar', arquivo]),
       botao('Zerar partida', function () {
-        if (!raiz.confirm('Zerar a partida? Os jogadores e os resultados serão apagados deste navegador.')) { return; }
+        if (!raiz.confirm('Zerar a partida? Os resultados e os jogadores de fora da lista de inscritos serão apagados deste navegador.')) { return; }
         var atual = PI.loja.obter();
-        PI.loja.definir(Object.assign(PI.estado.inicial(config.atividades), { slide: atual.slide, cronometro: atual.cronometro }), { desfazivel: true });
-        status('Partida zerada.');
+        var limpo = Object.assign(PI.estado.inicial(config.atividades), { slide: atual.slide, cronometro: atual.cronometro });
+        tentar(function () { return PI.placar.inscrever(limpo, config.inscritos || []); }, 'Partida zerada. Os inscritos continuam no placar.');
       }, 'placar-ui__botao--perigo')
     ])]);
   }

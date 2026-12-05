@@ -707,19 +707,24 @@ else:
 - **Na tela:** QR code do Forms de avaliação e frequência.
 - **Fala:** Dar os 10 minutos do Forms antes do coffee break.
 
-#### Slide 61: Obrigado
+#### Slide 61: Patrocinadores
+
+- **Na tela:** Os patrocinadores do FlashClip 2026 por cota, com o @ do Instagram: Ouro, Prata e Bronze. A Ordana aparece com a logo.
+- **Fala:** Agradecer aos patrocinadores que apoiaram o evento.
+
+#### Slide 62: Obrigado
 
 - **Na tela:** Agradecimento e contatos do grupo.
 
 ## Plano B: rodada bônus (só se sobrar tempo)
 
-Seção extra depois do Obrigado (slides 62 a 71). Cada bônus vale R$ 300, 200 e 100 no placar e chocolate para o 1º. Entra quando sobrar tempo: o bônus 1 depois do slide 29, o 2 depois do 40, o 3 e o 4 depois do 51. Para voltar ao roteiro: G, número do slide, Enter. Texto rascunhado pelo Claude para o grupo revisar.
+Seção extra depois do Obrigado (slides 63 a 72). Cada bônus vale R$ 300, 200 e 100 no placar e chocolate para o 1º. Entra quando sobrar tempo: o bônus 1 depois do slide 29, o 2 depois do 40, o 3 e o 4 depois do 51. Para voltar ao roteiro: G, número do slide, Enter. Texto rascunhado pelo Claude para o grupo revisar.
 
-#### Slide 62: Rodada bônus
+#### Slide 63: Rodada bônus
 
 - **Na tela:** "Sobrou tempo? O banqueiro abriu mais quatro rodadas valendo dinheiro."
 
-#### Slides 63 e 64: Bônus 1, o recibo (concatenação, 5 min)
+#### Slides 64 e 65: Bônus 1, o recibo (concatenação, 5 min)
 
 - **Na tela:** Pergunte o nome do jogador e o valor do aluguel. Monte o recibo juntando os textos com +. Saída digitando Ana e 70: `Recibo: Ana pagou R$ 70`.
 
@@ -729,7 +734,7 @@ aluguel = input("Aluguel: ")
 print("Recibo: " + nome + " pagou R$ " + aluguel)
 ```
 
-#### Slides 65 a 67: %, o resto da divisão, e Bônus 2, par ou ímpar (if, 5 min)
+#### Slides 66 a 68: %, o resto da divisão, e Bônus 2, par ou ímpar (if, 5 min)
 
 - **Na tela:** `print(7 % 2)` dá 1 (ímpar) e `print(8 % 2)` dá 0 (par). Depois: leia o dado; se for par, imprima "Par: joga de novo!", senão "Ímpar: passa a vez."
 
@@ -741,7 +746,7 @@ else:
     print("Ímpar: passa a vez.")
 ```
 
-#### Slides 68 e 69: Bônus 3, a tabuada (for, 6 min)
+#### Slides 69 e 70: Bônus 3, a tabuada (for, 6 min)
 
 - **Na tela:** Leia o valor do aluguel e mostre a tabuada dele, de 1 a 5 (`1 x 70 = 70` até `5 x 70 = 350`).
 
@@ -751,7 +756,7 @@ for vezes in range(1, 6):
     print(vezes, "x", aluguel, "=", vezes * aluguel)
 ```
 
-#### Slides 70 e 71: Bônus 4, o terreno (while subindo, 7 min)
+#### Slides 71 e 72: Bônus 4, o terreno (while subindo, 7 min)
 
 - **Na tela:** O jogador começa com 0 e ganha 200 a cada turno. Repita até juntar 1000 e conte os turnos.
 

@@ -44,6 +44,31 @@ PI.secao({
     },
     {
       n: 61,
+      layout: "patrocinadores",
+      titulo: "Patrocinadores",
+      cotas: [
+        { nome: "Ouro", cor: "amarelo", marcas: [{ nome: "@sublime.to" }] },
+        { nome: "Prata", cor: "celeste", marcas: [{ nome: "@i3sistemas" }, { nome: "@cantinarecantodanoca" }] },
+        {
+          nome: "Bronze",
+          cor: "laranja",
+          marcas: [
+            { nome: "@arau.joscakes" },
+            { nome: "@alspiderclub" },
+            { nome: "@rubensuchoa.oficial" },
+            { nome: "@meueconomico.taquari" },
+            { nome: "@yarafernandescorretora" },
+            { nome: "@superpai_supermercado" },
+            { nome: "@ordana.ia", logo: "assets/patrocinio/ordana.svg" },
+            { nome: "@clinicacuidarepalmas" },
+            { nome: "@tiarenata_lanchonete" }
+          ]
+        }
+      ],
+      fala: "Agradecer aos patrocinadores do FlashClip 2026, que ajudaram a fazer o evento acontecer."
+    },
+    {
+      n: 62,
       layout: "encerramento",
       titulo: "Obrigado"
     }

@@ -5,6 +5,8 @@
   var PI = raiz.PI;
   var P = PI.pecas;
   var TOP_PARCIAL = 5;
+  // Nome completo de inscrito passa disso e quebraria em 3 linhas no cartão do top 3.
+  var NOME_LONGO = 22;
 
   function dinheiro(valor) {
     return 'R$ ' + Number(valor).toLocaleString('pt-BR');
@@ -17,7 +19,9 @@
     var cartas = lista.querySelectorAll('.top3__carta');
     for (var i = 0; i < cartas.length; i++) {
       var item = top[i];
-      cartas[i].querySelector('.top3__nome').textContent = item ? item.nome : 'aguardando';
+      var nome = cartas[i].querySelector('.top3__nome');
+      nome.textContent = item ? item.nome : 'aguardando';
+      nome.classList.toggle('top3__nome--longo', !!item && item.nome.length > NOME_LONGO);
       cartas[i].classList.toggle('top3__carta--vazia', !item);
     }
   }
@@ -32,7 +36,8 @@
   function preencherRanking(no, estado, config) {
     var lista = no.querySelector('[data-ranking]');
     if (!lista) { return; }
-    var ranking = PI.placar.ranking(estado, config.atividades);
+    // Com os inscritos já no placar, quem ainda não ganhou nada não aparece no telão.
+    var ranking = PI.placar.ranking(estado, config.atividades).filter(function (r) { return r.total > 0; });
     if (!ranking.length) { return; }
     var final = lista.getAttribute('data-ranking') === 'final';
     var corpo = no.querySelector('[data-magnata] .carta__corpo');

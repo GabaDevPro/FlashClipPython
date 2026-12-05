@@ -52,6 +52,17 @@
       console.error(r.aviso);
       avisar(r.aviso, 'erro');
     }
+    // Placar vazio: entram os inscritos do config. Com alguém já cadastrado, nada muda.
+    if (!atual.jogadores.length && config.inscritos && config.inscritos.length) {
+      try {
+        atual = PI.placar.inscrever(atual, config.inscritos);
+        gravar(atual);
+      } catch (erro) {
+        // Nome inválido editado à mão no config: a apresentação abre com o placar vazio.
+        console.error('Lista de inscritos inválida:', erro.message);
+        avisar('A lista de inscritos tem um nome inválido. Cadastre os jogadores pelo placar (L).', 'erro');
+      }
+    }
     return atual;
   }
 

@@ -13,7 +13,7 @@ const ARQUIVO_CONFIG = path.join(RAIZ, 'conteudo', 'config.js');
 const LAYOUTS = [
   'capa', 'ministrantes', 'regras', 'instrucoes', 'algoritmo', 'atualizacao', 'conceito',
   'cartas', 'erro', 'enunciado', 'resposta', 'recap', 'ranking', 'intervalo',
-  'impacto', 'premios', 'proximos', 'encerramento',
+  'impacto', 'premios', 'proximos', 'encerramento', 'patrocinadores',
 ];
 const MAX_LINHAS_TEXTO = 3;
 const REGEX_EMOJI = /\p{Extended_Pictographic}|‍|️/u;
@@ -49,15 +49,15 @@ const { secoes, config } = carregarConteudo();
 const slides = secoes.flatMap((s) => s.slides);
 const porNumero = (n) => slides.find((s) => s.n === n);
 
-const PRIMEIRO_EXTRA = 62;
-const ULTIMO_EXTRA = 71;
+const PRIMEIRO_EXTRA = 63;
+const ULTIMO_EXTRA = 72;
 
-test('o conteúdo tem 11 seções e 71 slides no total', () => {
+test('o conteúdo tem 11 seções e 72 slides no total', () => {
   assert.equal(secoes.length, 11);
-  assert.equal(slides.length, 71);
+  assert.equal(slides.length, 72);
 });
 
-test('os slides vão de 1 a 71 sem pular e sem letra', () => {
+test('os slides vão de 1 a 72 sem pular e sem letra', () => {
   assert.deepEqual(slides.map((s) => s.n), Array.from({ length: ULTIMO_EXTRA }, (_, i) => i + 1));
 });
 
@@ -97,6 +97,18 @@ test('o plano B fica numa seção própria depois do Obrigado, com 4 desafios b�
     const daAtividade = extras.slides.filter((s) => s.atividade === id);
     assert.deepEqual(Array.from(daAtividade, (s) => s.layout), ['enunciado', 'resposta'], `bônus ${id}`);
     assert.ok(daAtividade[1].codigo[0].testes.length > 0, `gabarito do bônus ${id} sem teste`);
+  }
+});
+
+test('o slide 61, antes do Obrigado, agradece os patrocinadores por cota', () => {
+  const s = porNumero(61);
+  assert.equal(s.layout, 'patrocinadores');
+  assert.equal(porNumero(62).layout, 'encerramento');
+  assert.deepEqual(Array.from(s.cotas, (c) => [c.nome, c.marcas.length]), [['Ouro', 1], ['Prata', 2], ['Bronze', 9]]);
+  const marcas = Array.from(s.cotas).flatMap((c) => Array.from(c.marcas));
+  assert.ok(marcas.every((m) => /^@[a-z0-9._]+$/.test(m.nome)), 'marca sem @ do Instagram');
+  for (const m of marcas.filter((x) => x.logo)) {
+    assert.ok(fs.existsSync(path.join(RAIZ, m.logo)), 'logo não existe: ' + m.logo);
   }
 });
 
@@ -165,6 +177,14 @@ test('o config tem as 8 atividades, os 4 bônus do plano B e 5 ministrantes com 
   assert.deepEqual(Object.keys(config.atividades).sort(), ['1', '2', '3', '4a', '4b', '5a', '5b', 'b1', 'b2', 'b3', 'b4', 'boss']);
   assert.equal(config.ministrantes.length, 5);
   assert.equal(new Set(config.ministrantes.map((m) => m.cor)).size, 5);
+});
+
+test('o config tem os 40 inscritos, só com nome (sem telefone) e todos aceitos pelo placar', () => {
+  const placar = require('../js/logica/placar.js');
+  assert.equal(config.inscritos.length, 40);
+  assert.ok(config.inscritos.every((nome) => !/\d/.test(nome)), 'inscrito com número no nome');
+  const cadastrados = placar.inscrever({ jogadores: [], resultados: {} }, config.inscritos);
+  assert.equal(cadastrados.jogadores.length, 40, 'nome repetido na lista de inscritos');
 });
 
 test('o cronograma segue o programa do evento: bloco 1 de 80 min, intervalo de 10 e bloco 2 de 55', () => {

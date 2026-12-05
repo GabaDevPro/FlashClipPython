@@ -9,7 +9,7 @@
   var MAX_NOVOS = 40;
   // Código com mais linhas que isso estoura o palco de 1920x1080.
   var MAX_LINHAS_CODIGO = 30;
-  // Teto de slides alterados num estado: o roteiro tem 71; mais que isso é arquivo estranho.
+  // Teto de slides alterados num estado: o roteiro tem 72; mais que isso é arquivo estranho.
   var MAX_ALTERADOS = 200;
 
   var PADRAO_CAMINHO = /^(?:titulo|texto\.[0-2]|itens\.(?:[0-9]|1[0-9])\.(?:titulo|texto|rotulo)|codigo\.[0-9]\.(?:texto|saida|rotulo))$/;

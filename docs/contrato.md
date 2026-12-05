@@ -23,7 +23,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 
 | Campo | Tipo | Obrigatório | Uso |
 |---|---|---|---|
-| `n` | número ou texto | sim | Número inteiro, em sequência de 1 a 71, sem letra (`9`) |
+| `n` | número ou texto | sim | Número inteiro, em sequência de 1 a 72, sem letra (`9`) |
 | `layout` | texto | sim | Um dos modelos da seção 3 |
 | `titulo` | texto | sim | Título na tela |
 | `texto` | lista de textos | não | Até 3 linhas na tela, fora o código |
@@ -45,12 +45,13 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 | `imagem` | texto | não | Modelo `conceito`: caminho de uma foto local (`assets/img/...`) ao lado do texto |
 | `credito` | texto | não | Legenda com o crédito da `imagem` (autor e licença) |
 | `cronometro` | texto | não | Id de tempo avulso do config (`"intervalo"`) |
+| `cotas` | lista | não | Modelo `patrocinadores` (slide 61): `{ nome, cor, marcas: [{ nome, logo }] }`. `nome` da cota é `"Ouro"`, `"Prata"` ou `"Bronze"`; `cor` é uma cor de casa (`"amarelo"`, `"celeste"`, `"laranja"`); cada marca é o @ do Instagram, com `logo` opcional (`assets/patrocinio/...`) |
 
 ## 3. Modelos (`layout`)
 
-`capa`, `ministrantes`, `regras`, `instrucoes`, `algoritmo`, `atualizacao`, `conceito`, `cartas`, `erro`, `enunciado`, `resposta`, `recap`, `ranking`, `intervalo`, `impacto`, `premios`, `proximos`, `encerramento`.
+`capa`, `ministrantes`, `regras`, `instrucoes`, `algoritmo`, `atualizacao`, `conceito`, `cartas`, `erro`, `enunciado`, `resposta`, `recap`, `ranking`, `intervalo`, `impacto`, `premios`, `proximos`, `encerramento`, `patrocinadores`.
 
-`cartas` cobre os slides 3, 17 e 32 (quatro cartas). `recap` é o slide 41 (módulos como propriedades compradas). `instrucoes` cobre os slides 7 (compilador: link e passos), 8 (como mostrar a resposta) e 60 (Forms, com QR code). A abertura segue a ordem pedida pela professora: capa, ministrantes, onde o Python é usado, história, algoritmo, regras, compilador e como mostrar a resposta. A seção `11-extras` (slides 62 a 71) é o plano B: fica depois do Obrigado, com os bônus `b1` a `b4` no config, e tem a linha "Plano B" de duração zero no cronograma.
+`cartas` cobre os slides 3, 17 e 32 (quatro cartas). `recap` é o slide 41 (módulos como propriedades compradas). `instrucoes` cobre os slides 7 (compilador: link e passos), 8 (como mostrar a resposta) e 60 (Forms, com QR code). A abertura segue a ordem pedida pela professora: capa, ministrantes, onde o Python é usado, história, algoritmo, regras, compilador e como mostrar a resposta. `patrocinadores` é o slide 61, antes do Obrigado. A seção `11-extras` (slides 63 a 72) é o plano B: fica depois do Obrigado, com os bônus `b1` a `b4` no config, e tem a linha "Plano B" de duração zero no cronograma.
 
 ## 4. Bloco de código
 
@@ -85,11 +86,12 @@ PI.config = {
   cronograma: [ { bloco: 1, inicioMin: 0, fimMin: 7, etapa: "Abertura" } ],
   links: { envio: "", forms: "", compilador: "onecompiler.com/python" },
   ministrantes: [ { nome: "Ministrante 1", secao: "Abertura", foto: "", cor: "" } ],
-  aula: { inicio: "14:00" }
+  aula: { inicio: "14:00" },
+  inscritos: [ "Nome Completo" ]
 };
 ```
 
-`premios` são os pontos em dinheiro fictício do ranking; `premio` é o prêmio físico do 1º lugar (chocolate). Link vazio mostra "link pendente". Foto vazia desenha o peão na cor do ministrante. Os slides `ministrantes` (2) e `encerramento` (56) mostram os nomes de `ministrantes` direto do config, sem repetir na seção.
+`premios` são os pontos em dinheiro fictício do ranking; `premio` é o prêmio físico do 1º lugar (chocolate). Link vazio mostra "link pendente". Foto vazia desenha o peão na cor do ministrante. Os slides `ministrantes` (2) e `encerramento` (56) mostram os nomes de `ministrantes` direto do config, sem repetir na seção. `inscritos` é a lista de nomes da organização (sem telefone): com o placar vazio, eles entram sozinhos ao abrir (`PI.placar.inscrever`), e "Zerar partida" volta para essa lista. No telão o ranking só mostra quem já ganhou dinheiro.
 
 ## 6. Estado (localStorage, chave `pi:estado:v1`)
 
