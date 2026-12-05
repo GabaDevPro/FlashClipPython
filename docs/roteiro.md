@@ -89,8 +89,8 @@ Ordem pedida pela professora: nós, a linguagem, a história, algoritmo e, por f
 
 #### Slide 6: Regras do jogo
 
-- **Na tela:** Três itens: cada um de vocês é um jogador; acertou, ganha dinheiro do jogo (R$ 300 para o 1º, R$ 200 para o 2º, R$ 100 para o 3º e R$ 50 para quem acertar depois); o 1º de cada atividade ganha 1 Bis, e o Magnata da Liga leva uma caixa inteira.
-- **Fala:** Avise que o 1º de cada atividade ganha 1 Bis na hora e que quem termina depois do top 3 também ganha R$ 50. No fim, o ranking divide as 4 caixas de Bis e todo mundo que acertou alguma atividade ganha pelo menos 1 Bis.
+- **Na tela:** Três itens: cada um de vocês é um jogador; acertou, ganha dinheiro do jogo (R$ 300 para o 1º, R$ 200 para o 2º, R$ 100 para o 3º e R$ 50 para quem acertar depois); o 1º, o 2º e o 3º de cada atividade ganham 1 Bis, e o Magnata da Liga leva uma caixa inteira.
+- **Fala:** Avise que o top 3 de cada atividade ganha 1 Bis cada, que quem termina depois do top 3 ganha R$ 50 no ranking e que quem acertar as perguntas feitas durante os slides também ganha 1 Bis. No fim, o Magnata leva uma caixa e o sorteio único vale outra caixa.
 
 #### Slide 7: Nosso compilador
 
@@ -695,8 +695,8 @@ else:
 
 #### Slide 58: Prêmios
 
-- **Na tela:** Três momentos: Magnata da Liga (1 caixa de Bis), 2º e 3º lugar (meia caixa e um quarto de caixa) e quem acertou (1 Bis cada e sorteio na roleta).
-- **Interação:** Entregar nesta ordem: Magnata, 2º, 3º, melhor jogada do boss (2 Bis), sorteio na roleta (2 Bis) e 1 Bis para cada um que acertou alguma atividade, seguindo o ranking do placar até acabar. Foto do grupo.
+- **Na tela:** Três momentos: Magnata da Liga (1 caixa de Bis), sorteio final na roleta (1 caixa de Bis) e, se sobrar Bis, 1 para cada pessoa presente.
+- **Interação:** Entregar o Magnata, depois sortear na roleta (um sorteio só, entre quem acertou alguma atividade) e distribuir o que sobrar. Foto do grupo.
 
 #### Slide 59: Próximos passos
 
