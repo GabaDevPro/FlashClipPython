@@ -49,7 +49,10 @@
     var textoLider = (lideres.length > 1 ? 'Empate: ' : '') + lideres.map(function (r) { return r.nome; }).join(' e ');
     if (final && corpo) {
       var tamanho = textoLider.length > MAGNATA_MUITO_LONGO ? ' magnata__texto--muito-longo' : (textoLider.length > MAGNATA_LONGO ? ' magnata__texto--longo' : '');
-      corpo.replaceChildren(P.txt('p', 'carta__texto' + tamanho, textoLider + '\n' + dinheiro(ranking[0].total)));
+      var paragrafo = P.txt('p', 'carta__texto' + tamanho, textoLider + '\n' + dinheiro(ranking[0].total));
+      // Marca que há líder: efeitos.js compara este texto com o desenho anterior para animar só quando mudar.
+      paragrafo.setAttribute('data-lider', '');
+      corpo.replaceChildren(paragrafo);
     }
     var mostrar = final ? ranking.slice(lideres.length, lideres.length + TOP_PARCIAL) : ranking.slice(0, TOP_PARCIAL);
     lista.replaceChildren.apply(lista, mostrar.map(linha));

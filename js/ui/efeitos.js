@@ -5,14 +5,20 @@
 
   var PI = raiz.PI;
   var DESLIZAR_MS = 450;
-  var INTERVALO_CARTAS_MS = 260;
+  var INTERVALO_CARTAS_MS = 700;
+  var CONFETES_MAGNATA = 40;
+  var CONFETE_DISTANCIA_MIN = 280;
+  var CONFETE_DISTANCIA_MAX = 620;
+  var ATRASO_CONFETE_MS = 450;
+  var CONFETE_MS = 2000;
+  var CORES_CONFETE = ['vermelho', 'amarelo', 'verde', 'azul', 'laranja', 'rosa', 'celeste'];
   var INTERVALO_LINHAS_MS = 70;
   var ATRASO_MAGNATA_MS = 300;
   var DINHEIRO_MS = 1200;
   var DADO_MS = 700;
   var FACE_MS = 90;
   // O slide é redesenhado a cada mudança de estado: compara com o desenho anterior e anima só o que mudou.
-  var antes = { indice: null, rodando: null, nomes: [], valores: {} };
+  var antes = { indice: null, rodando: null, nomes: [], magnata: '', valores: {} };
   // Atraso das animações de dentro do slide enquanto o tabuleiro desliza.
   var base = 0;
 
@@ -24,19 +30,63 @@
 
   function animar(el, classe, atrasoMs) {
     el.style.animationDelay = (base + atrasoMs) + 'ms';
-    el.classList.add(classe);
+    el.classList.add.apply(el.classList, classe.split(' '));
   }
 
-  // Revela do 3º para o 1º. No mesmo slide, vira só a carta cujo nome mudou.
-  function virarCartas(no, slideNovo) {
+  // Revela do 3º para o 1º. No mesmo slide, só a carta cujo nome mudou faz a revelação (virada com brilho dourado).
+  // Ao abrir o slide com as cartas já preenchidas, todas revelam uma vez em sequência 3º, 2º, 1º.
+  function revelarTop3(no, slideNovo) {
     var cartas = lista(no, '.top3__carta');
     var nomes = cartas.map(function (c) { return c.querySelector('.top3__nome').textContent; });
-    cartas.filter(function (c, i) {
-      return !c.classList.contains('top3__carta--vazia') && (slideNovo || nomes[i] !== antes.nomes[i]);
-    }).reverse().forEach(function (c, i) { animar(c, 'carta--virando', i * INTERVALO_CARTAS_MS); });
+    var mudadas = [];
+    cartas.forEach(function (c, i) {
+      if (!c.classList.contains('top3__carta--vazia') && (slideNovo || nomes[i] !== antes.nomes[i])) { mudadas.push(i); }
+    });
+    mudadas.reverse().forEach(function (i, ordem) {
+      animar(cartas[i], 'carta--revelando carta--revelando-' + (i + 1), ordem * INTERVALO_CARTAS_MS);
+    });
     antes.nomes = nomes;
-    var magnata = no.querySelector('[data-magnata]');
-    if (magnata && slideNovo) { animar(magnata, 'carta--virando', ATRASO_MAGNATA_MS); }
+  }
+
+  // Confete da carta do Magnata. A carta corta o que passa da borda, então a camada fica no slide, centrada na carta.
+  function soltarConfeteMagnata(no, carta) {
+    var nr = no.getBoundingClientRect();
+    var cr = carta.getBoundingClientRect();
+    var escala = no.offsetWidth ? nr.width / no.offsetWidth : 1;
+    var camada = PI.pecas.el('div', 'revelacao__confete');
+    camada.setAttribute('aria-hidden', 'true');
+    camada.style.left = Math.round((cr.left - nr.left + cr.width / 2) / escala) + 'px';
+    camada.style.top = Math.round((cr.top - nr.top + cr.height / 2) / escala) + 'px';
+    for (var i = 0; i < CONFETES_MAGNATA; i++) {
+      var direcao = Math.random() * 2 * Math.PI;
+      var distancia = CONFETE_DISTANCIA_MIN + Math.random() * (CONFETE_DISTANCIA_MAX - CONFETE_DISTANCIA_MIN);
+      var peca = PI.pecas.el('span', 'confete confete--' + CORES_CONFETE[i % CORES_CONFETE.length]);
+      peca.style.setProperty('--dx', Math.round(Math.cos(direcao) * distancia) + 'px');
+      peca.style.setProperty('--dy', Math.round(Math.sin(direcao) * distancia) + 'px');
+      peca.style.setProperty('--giro', Math.round(Math.random() * 720 - 360) + 'deg');
+      peca.style.setProperty('--atraso', (base + ATRASO_CONFETE_MS + Math.round(Math.random() * 200)) + 'ms');
+      camada.appendChild(peca);
+    }
+    no.appendChild(camada);
+    raiz.setTimeout(function () { camada.remove(); }, base + ATRASO_CONFETE_MS + CONFETE_MS);
+  }
+
+  // O Magnata aparece ou muda: a carta vira, dá um pulso dourado e solta confete. Sem líder ainda, só vira.
+  function revelarMagnata(no, slideNovo) {
+    var carta = no.querySelector('[data-magnata]');
+    var lider = carta ? carta.querySelector('[data-lider]') : null;
+    var texto = lider ? lider.textContent : '';
+    if (carta && !texto && slideNovo) { animar(carta, 'carta--virando', ATRASO_MAGNATA_MS); }
+    if (carta && texto && (slideNovo || texto !== antes.magnata)) {
+      animar(carta, 'carta--magnata', ATRASO_MAGNATA_MS);
+      if (!reduzir()) { soltarConfeteMagnata(no, carta); }
+    }
+    antes.magnata = texto;
+  }
+
+  function virarCartas(no, slideNovo) {
+    revelarTop3(no, slideNovo);
+    revelarMagnata(no, slideNovo);
   }
 
   function contar(el, de, ate) {

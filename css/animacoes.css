@@ -18,6 +18,49 @@
 }
 .carta--virando { animation: virar-carta 560ms cubic-bezier(0.25, 0.6, 0.3, 1) both; }
 
+/* Revelação do top 3: a carta entra girando, virada, com um brilho dourado por cima (camada ::after, só opacity).
+   O 1º lugar gira mais devagar, dá um pulo maior e brilha mais. O atraso vem de efeitos.js (animation-delay inline). */
+@keyframes revelar-top3 {
+  from { opacity: 0; transform: perspective(1600px) rotateY(-180deg) scale(0.8); }
+  35% { opacity: 1; }
+  70% { transform: perspective(1600px) rotateY(10deg) scale(1.06); }
+  to { opacity: 1; transform: perspective(1600px) rotateY(0) scale(1); }
+}
+@keyframes revelar-top3-primeiro {
+  from { opacity: 0; transform: perspective(1600px) rotateY(-270deg) scale(0.7); }
+  35% { opacity: 1; }
+  65% { transform: perspective(1600px) rotateY(12deg) scale(1.14); }
+  82% { transform: perspective(1600px) rotateY(-4deg) scale(1.03); }
+  to { opacity: 1; transform: perspective(1600px) rotateY(0) scale(1); }
+}
+@keyframes brilho-dourado { 0% { opacity: 0; } 45% { opacity: 0.85; } 100% { opacity: 0; } }
+.carta--revelando { position: relative; animation: revelar-top3 700ms cubic-bezier(0.25, 0.6, 0.3, 1) both; }
+.carta--revelando-1 { animation-name: revelar-top3-primeiro; animation-duration: 900ms; }
+.carta--revelando::after, .carta--magnata::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, #fff6c2 0%, var(--cor-casa-amarelo) 45%, transparent 75%);
+  opacity: 0;
+  animation: brilho-dourado 900ms ease-out both;
+  animation-delay: inherit;
+}
+.carta--revelando-1::after { animation-duration: 1200ms; }
+
+/* Magnata da Liga: vira a carta, dá um pulso dourado e o confete sai da carta (camada .revelacao__confete). */
+@keyframes revelar-magnata {
+  from { opacity: 0; transform: perspective(1800px) rotateY(-270deg) scale(0.6); }
+  30% { opacity: 1; }
+  55% { transform: perspective(1800px) rotateY(12deg) scale(1.1); }
+  70% { transform: perspective(1800px) rotateY(0) scale(1.04); }
+  85% { transform: perspective(1800px) rotateY(0) scale(1.1); }
+  to { opacity: 1; transform: perspective(1800px) rotateY(0) scale(1); }
+}
+.carta--magnata { animation: revelar-magnata 1300ms cubic-bezier(0.25, 0.6, 0.3, 1) both; }
+.carta--magnata::after { animation-duration: 1500ms; }
+.revelacao__confete { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 5; }
+
 @keyframes subir-linha { from { opacity: 0; translate: 0 32px; } }
 .ranking__linha--subindo { animation: subir-linha 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .ranking__valor { font-variant-numeric: tabular-nums; }
@@ -62,7 +105,7 @@
 .revelando { animation: revelar 320ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .instrucoes__arte .peao, .instrucoes__arte .dado, .cronometro--partida, .revelando, .slide--entrando-avancar, .slide--entrando-voltar, .slide--saindo-avancar, .slide--saindo-voltar, .carta--virando, .ranking__linha--subindo, .dado--rolando, .fantasma { animation: none; }
+  .instrucoes__arte .peao, .instrucoes__arte .dado, .cronometro--partida, .revelando, .slide--entrando-avancar, .slide--entrando-voltar, .slide--saindo-avancar, .slide--saindo-voltar, .carta--virando, .carta--revelando, .carta--magnata, .ranking__linha--subindo, .dado--rolando, .fantasma { animation: none; }
 }
 
 /* Roleta (js/ui/roleta-ui.js). Só .roleta__giro gira, em torno do centro da roda (260, 260 no viewBox);
@@ -106,6 +149,7 @@
 @media (prefers-reduced-motion: reduce) {
   .roleta--ociosa .roleta__giro, .roleta__ponteiro--tranco, .roleta--revelada .roleta__resultado { animation: none; }
   .roleta__confete { display: none; }
+  .carta--revelando::after, .carta--magnata::after, .revelacao__confete { display: none; }
 }
 
 @media print {
