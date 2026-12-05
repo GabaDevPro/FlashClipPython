@@ -709,7 +709,7 @@ else:
 
 #### Slide 61: Patrocinadores
 
-- **Na tela:** Os patrocinadores do FlashClip 2026 por cota, com o @ do Instagram: Ouro, Prata e Bronze. A Ordana aparece com a logo.
+- **Na tela:** Os patrocinadores do FlashClip 2026 por cota (Ouro, Prata e Bronze), com a logo e o @ do Instagram de cada um.
 - **Fala:** Agradecer aos patrocinadores que apoiaram o evento.
 
 #### Slide 62: Obrigado

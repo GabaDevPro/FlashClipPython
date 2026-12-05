@@ -104,11 +104,13 @@ test('o slide 61, antes do Obrigado, agradece os patrocinadores por cota', () =>
   const s = porNumero(61);
   assert.equal(s.layout, 'patrocinadores');
   assert.equal(porNumero(62).layout, 'encerramento');
-  assert.deepEqual(Array.from(s.cotas, (c) => [c.nome, c.marcas.length]), [['Ouro', 1], ['Prata', 2], ['Bronze', 9]]);
+  assert.deepEqual(Array.from(s.cotas, (c) => [c.nome, c.marcas.length]), [['Ouro', 3], ['Prata', 5], ['Bronze', 7]]);
   const marcas = Array.from(s.cotas).flatMap((c) => Array.from(c.marcas));
-  assert.ok(marcas.every((m) => /^@[a-z0-9._]+$/.test(m.nome)), 'marca sem @ do Instagram');
-  for (const m of marcas.filter((x) => x.logo)) {
-    assert.ok(fs.existsSync(path.join(RAIZ, m.logo)), 'logo não existe: ' + m.logo);
+  for (const m of marcas) {
+    assert.ok(m.nome && m.nome.trim(), 'marca sem nome');
+    assert.ok(m.logo || m.instagram, `${m.nome} sem logo e sem Instagram`);
+    if (m.instagram) { assert.match(m.instagram, /^@[a-z0-9._]+$/, `Instagram de ${m.nome}`); }
+    if (m.logo) { assert.ok(fs.existsSync(path.join(RAIZ, m.logo)), 'logo não existe: ' + m.logo); }
   }
 });
 

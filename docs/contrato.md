@@ -45,7 +45,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 | `imagem` | texto | não | Modelo `conceito`: caminho de uma foto local (`assets/img/...`) ao lado do texto |
 | `credito` | texto | não | Legenda com o crédito da `imagem` (autor e licença) |
 | `cronometro` | texto | não | Id de tempo avulso do config (`"intervalo"`) |
-| `cotas` | lista | não | Modelo `patrocinadores` (slide 61): `{ nome, cor, marcas: [{ nome, logo }] }`. `nome` da cota é `"Ouro"`, `"Prata"` ou `"Bronze"`; `cor` é uma cor de casa (`"amarelo"`, `"celeste"`, `"laranja"`); cada marca é o @ do Instagram, com `logo` opcional (`assets/patrocinio/...`) |
+| `cotas` | lista | não | Modelo `patrocinadores` (slide 61): `{ nome, cor, marcas: [{ nome, instagram, logo }] }`. `nome` da cota é `"Ouro"`, `"Prata"` ou `"Bronze"`; `cor` é uma cor de casa (`"amarelo"`, `"celeste"`, `"laranja"`); cada marca tem o `nome` (texto alternativo da logo), o `instagram` (`"@perfil"`, opcional) e a `logo` (`assets/patrocinio/...`, opcional); marca sem logo mostra o nome escrito |
 
 ## 3. Modelos (`layout`)
 

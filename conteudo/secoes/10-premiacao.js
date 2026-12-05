@@ -47,21 +47,37 @@ PI.secao({
       layout: "patrocinadores",
       titulo: "Patrocinadores",
       cotas: [
-        { nome: "Ouro", cor: "amarelo", marcas: [{ nome: "@sublime.to" }] },
-        { nome: "Prata", cor: "celeste", marcas: [{ nome: "@i3sistemas" }, { nome: "@cantinarecantodanoca" }] },
+        {
+          nome: "Ouro",
+          cor: "amarelo",
+          marcas: [
+            { nome: "Sublime Sports", instagram: "@sublime.to", logo: "assets/patrocinio/sublime.png" },
+            { nome: "Marcora", logo: "assets/patrocinio/marcora.png" },
+            { nome: "Gabi Salgados", logo: "assets/patrocinio/gabi-salgados.png" }
+          ]
+        },
+        {
+          nome: "Prata",
+          cor: "celeste",
+          marcas: [
+            { nome: "i3 Sistemas", instagram: "@i3sistemas", logo: "assets/patrocinio/i3-sistemas.png" },
+            { nome: "Recanto da Noca", instagram: "@cantinarecantodanoca", logo: "assets/patrocinio/recanto-da-noca.png" },
+            { nome: "Meu Econômico Supermercados", instagram: "@meueconomico.taquari", logo: "assets/patrocinio/meu-economico.png" },
+            { nome: "Cuidare", instagram: "@clinicacuidarepalmas", logo: "assets/patrocinio/cuidare.png" },
+            { nome: "Ordana", instagram: "@ordana.ia", logo: "assets/patrocinio/ordana.svg" }
+          ]
+        },
         {
           nome: "Bronze",
           cor: "laranja",
           marcas: [
-            { nome: "@arau.joscakes" },
-            { nome: "@alspiderclub" },
-            { nome: "@rubensuchoa.oficial" },
-            { nome: "@meueconomico.taquari" },
-            { nome: "@yarafernandescorretora" },
-            { nome: "@superpai_supermercado" },
-            { nome: "@ordana.ia", logo: "assets/patrocinio/ordana.svg" },
-            { nome: "@clinicacuidarepalmas" },
-            { nome: "@tiarenata_lanchonete" }
+            { nome: "Tia Renata Lanchonete", instagram: "@tiarenata_lanchonete", logo: "assets/patrocinio/tia-renata.png" },
+            { nome: "Cacau Gourmet", logo: "assets/patrocinio/cacau-gourmet.png" },
+            { nome: "Rubens Uchôa", instagram: "@rubensuchoa.oficial", logo: "assets/patrocinio/rubens-uchoa.png" },
+            { nome: "Araujo & Cakes", instagram: "@arau.joscakes", logo: "assets/patrocinio/araujo-cakes.png" },
+            { nome: "Alspider Club", instagram: "@alspiderclub", logo: "assets/patrocinio/alspider.png" },
+            { nome: "Superpai Supermercado", instagram: "@superpai_supermercado", logo: "assets/patrocinio/superpai.png" },
+            { nome: "Yara Fernandes Corretora", instagram: "@yarafernandescorretora" }
           ]
         }
       ],

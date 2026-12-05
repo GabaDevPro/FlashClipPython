@@ -81,19 +81,22 @@
     return s;
   };
 
+  // Com logo: a logo e o @ embaixo. Sem logo: o nome escrito e o @.
   function marcaPatrocinio(m) {
     var filhos = [];
     if (m.logo) {
       var logo = el('img', 'patrocinio__logo');
       logo.src = m.logo;
-      logo.alt = '';
-      filhos.push(logo);
+      logo.alt = m.nome;
+      filhos.push(el('div', 'patrocinio__moldura', [logo]));
+    } else {
+      filhos.push(txt('span', 'patrocinio__nome', m.nome));
     }
-    filhos.push(txt('span', 'patrocinio__nome', m.nome));
+    if (m.instagram) { filhos.push(txt('span', 'patrocinio__instagram', m.instagram)); }
     return el('li', 'patrocinio__marca', filhos);
   }
 
-  // Slide 61: uma linha por cota (Ouro, Prata, Bronze), com o @ do Instagram de cada marca.
+  // Slide 61: uma linha por cota (Ouro, Prata, Bronze), com a logo e o @ do Instagram de cada marca.
   M.patrocinadores = function (slide) {
     var s = A.base(slide, 'patrocinadores');
     s.appendChild(A.titulo(slide));

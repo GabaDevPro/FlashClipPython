@@ -28,7 +28,7 @@ PI.config = {
     { bloco: 2, inicioMin: 46, fimMin: 55, etapa: "Premiação final" },
     { bloco: 2, inicioMin: 55, fimMin: 55, etapa: "Plano B (só se sobrar tempo)" }
   ],
-  links: { envio: "", forms: "", compilador: "onecompiler.com/python" },
+  links: { envio: "", forms: "https://docs.google.com/forms/d/e/1FAIpQLSeFxoejzDTrEe3k31-K5hqDsC25UYP1vVp1lvL6kVZhO3q77Q/viewform", compilador: "onecompiler.com/python" },
   ministrantes: [
     { nome: "Enzo Kauê Batista Ferreira", secao: "", foto: "assets/fotos/enzo.jpg", cor: "#D7322B" },
     { nome: "Carlos Antonio Pessoa Neto", secao: "", foto: "assets/fotos/carlos.jpg", cor: "#1F4FA8" },
