@@ -1,6 +1,6 @@
 # Python Imobiliário (Flash Clip, PLP 3N 2026/2)
 
-Apresentação interativa do minicurso de Python do grupo do Walter (evento em 05/12, 14:00): 71 slides numerados de 1 a 71, sem letra (os 56 do roteiro com os extras encaixados em sequência, e o plano B de 62 a 71), cronômetro, placar, ranking, roleta, painel do apresentador e código ao vivo. HTML, CSS e JS puros, offline por file://. Fonte de verdade das decisões: `docs/prompt-mestre.md`. Requisitos: `docs/prd.md`. Plano aprovado: `docs/plano.md`.
+Apresentação interativa do minicurso de Python do grupo do Walter (evento em 05/12, 14:00): 72 slides numerados de 1 a 72, sem letra (os 56 do roteiro com os extras encaixados em sequência, os patrocinadores no 61 e o plano B de 63 a 72), cronômetro, placar, ranking, roleta, painel do apresentador e código ao vivo. HTML, CSS e JS puros, offline por file://. Fonte de verdade das decisões: `docs/prompt-mestre.md`. Requisitos: `docs/prd.md`. Plano aprovado: `docs/plano.md`.
 
 ## Abrir e testar
 

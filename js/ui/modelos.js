@@ -4,6 +4,8 @@
 
   var P = raiz.PI.pecas;
   var el = P.el, txt = P.txt;
+  // Link maior que isso (o do Forms tem uns 100) vira texto menor: quem acessa usa o QR code.
+  var LINK_LONGO = 40;
   var COR_SECAO = {
     '01-abertura': 'vermelho', '02-print': 'celeste', '03-variaveis': 'celeste', '04-input': 'laranja',
     '05-condicionais': 'verde', '06-recap': 'amarelo', '07-intervalo': 'amarelo', '08-lacos': 'rosa',
@@ -106,7 +108,8 @@
     s.appendChild(titulo(slide));
     if (slide.link) {
       var link = ctx.config.links[slide.link] || '';
-      var caixa = el('div', 'link' + (link ? '' : ' link--pendente'), [txt('span', 'rotulo', 'ACESSE'), txt('strong', 'link__texto', link || 'link pendente')]);
+      var longo = link.length > LINK_LONGO ? ' link--longo' : '';
+      var caixa = el('div', 'link' + (link ? longo : ' link--pendente'), [txt('span', 'rotulo', 'ACESSE'), txt('strong', 'link__texto', link || 'link pendente')]);
       var blocoLink = el('div', 'instrucoes__link', [textos(slide, 'slide__texto--grande'), caixa]);
       s.appendChild(slide.qr ? el('div', 'instrucoes__com-qr', [blocoLink, P.qr(ctx.config.links[slide.qr] || '')]) : blocoLink);
       if (slide.itens) { s.appendChild(numerada(slide.itens, 1)); }
@@ -208,7 +211,7 @@
       s.appendChild(esquerda);
       return s;
     }
-    var extra = denso ? codigos(slide) : el('div', 'enunciado__premio', [P.dado(3), P.dado(4), el('div', '', [P.chocolate(), txt('span', 'rotulo', textoPremio(ctx, slide) + ' para o 1º lugar')])]);
+    var extra = denso ? codigos(slide) : el('div', 'enunciado__premio', [P.dado(3), P.dado(4), el('div', '', [P.chocolate(), txt('span', 'rotulo', textoPremio(ctx, slide) + ' para o 1º, o 2º e o 3º')])]);
     s.appendChild(el('div', 'enunciado__grade', [esquerda, el('div', 'enunciado__lado', [P.cronometro(minutosDe(ctx, slide), 'normal', slide.atividade), extra])]));
     return s;
   };
@@ -218,7 +221,7 @@
     var longa = linhas > 4;
     var s = base(slide, 'resposta' + (longa ? ' slide--resposta-longa' : ''));
     s.appendChild(titulo(slide));
-    var premio = el('div', 'resposta__premio', [P.chocolate(), txt('span', 'rotulo', 'prêmio do 1º lugar: ' + textoPremio(ctx, slide))]);
+    var premio = el('div', 'resposta__premio', [P.chocolate(), txt('span', 'rotulo', 'prêmio do top 3: ' + textoPremio(ctx, slide) + ' cada')]);
     var top3 = el('ol', 'top3');
     top3.setAttribute('data-top3', slide.atividade);
     ['1º', '2º', '3º'].forEach(function (pos, i) {

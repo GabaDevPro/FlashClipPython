@@ -28,7 +28,8 @@
   var slides = PI.edicaoUi.slides({});
   var ctx = { config: PI.config };
   var modoIr = null;
-  var revelado = false;
+  // Último desenho, para animar a saída só no clique que revela (e não em todo redesenho).
+  var ultimoDesenho = { indice: -1, revelado: false };
   var palco, avisoIr, ajuda;
 
   function escalar() {
@@ -54,7 +55,12 @@
     }
     var no = modelo(slide, ctx);
     PI.preencher(no, estado, ctx.config);
-    if (revelado) { no.querySelectorAll('[data-revelar]').forEach(function (x) { x.classList.add('revelado'); }); }
+    // A saída revelada fica no estado, então tanto a janela principal quanto o painel revelam.
+    var indice = indiceAtual();
+    var revelado = estado.revelado === indice;
+    var animar = revelado && ultimoDesenho.indice === indice && !ultimoDesenho.revelado;
+    if (revelado) { no.querySelectorAll('[data-revelar]').forEach(function (x) { x.classList.add('revelado'); if (animar) { x.classList.add('revelando'); } }); }
+    ultimoDesenho = { indice: indice, revelado: revelado };
     var antigo = palco.lastElementChild;
     palco.replaceChildren(no);
     PI.efeitos.aplicar(no, indiceAtual(), estado, antigo);
@@ -66,9 +72,9 @@
 
   function ir(indice) {
     var novo = PI.navegacao.limitar(indice, slides.length);
-    if (novo !== indiceAtual()) { revelado = false; }
     PI.loja.atualizar(function (e) {
-      return PI.cronometroUi.aoEntrar(Object.assign({}, e, { slide: novo }), slides[novo], ctx.config);
+      var revelado = novo === e.slide ? e.revelado : null;
+      return PI.cronometroUi.aoEntrar(Object.assign({}, e, { slide: novo, revelado: revelado }), slides[novo], ctx.config);
     });
   }
 
@@ -106,8 +112,8 @@
   function revelar() {
     var pendentes = palco.querySelectorAll('[data-revelar]:not(.revelado)');
     if (!pendentes.length) { return false; }
-    pendentes.forEach(function (x) { x.classList.add('revelado', 'revelando'); });
-    revelado = true;
+    var indice = indiceAtual();
+    PI.loja.atualizar(function (e) { return Object.assign({}, e, { revelado: indice }); });
     return true;
   }
 
@@ -181,7 +187,18 @@
     return caixa;
   }
 
+  // No projetor, a setinha do mouse some depois de um tempo parado e volta quando ele mexe.
+  var ESCONDER_CURSOR_MS = 2500;
+  var esconderCursor = null;
+  function mostrarCursor() {
+    document.body.classList.remove('sem-cursor');
+    raiz.clearTimeout(esconderCursor);
+    esconderCursor = raiz.setTimeout(function () { document.body.classList.add('sem-cursor'); }, ESCONDER_CURSOR_MS);
+  }
+
   function iniciar() {
+    document.addEventListener('mousemove', mostrarCursor);
+    mostrarCursor();
     palco = document.getElementById('palco');
     avisoIr = document.getElementById('aviso-ir');
     ajuda = criarAjuda();

@@ -17,6 +17,7 @@ PI.secao({
       layout: "conceito",
       ilustracao: "fantasmas",
       titulo: "print: a maldição do Hello World",
+      planoB: ["print mostra na tela o que está entre aspas.", "Os parênteses guardam o que o print vai mostrar.", "Sem as aspas, o Python acha que Hello é nome de variável e dá erro."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -32,6 +33,7 @@ PI.secao({
       n: 11,
       layout: "conceito",
       titulo: "Comentários: o caderninho do banqueiro",
+      planoB: ["O # começa um comentário: o Python ignora a linha toda.", "Comentário é anotação para gente, como o caderninho do banqueiro.", "Não aparece na tela e não muda o resultado do programa."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -46,6 +48,7 @@ PI.secao({
       n: 12,
       layout: "erro",
       titulo: "Achou o erro?",
+      planoB: ["Print com P maiúsculo não existe: o Python diferencia maiúscula de minúscula.", "Texto sem aspas, como Compre!, o Python acha que é variável e dá NameError.", "Erro não é bronca: a mensagem diz a linha e o que ele não entendeu."],
       codigo: [
         {
           rotulo: "Código com erro",
@@ -78,6 +81,7 @@ Que comecem os negócios!`
       n: 14,
       layout: "resposta",
       titulo: "Atividade 1: resposta e ranking",
+      planoB: ["Cada print mostra uma linha na tela, na ordem em que foram escritas.", "Texto sempre entre aspas; a linha com # é só comentário.", "Se der erro, confira aspas fechadas e print em minúsculo."],
       codigo: [
         {
           rotulo: "Gabarito",

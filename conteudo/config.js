@@ -1,18 +1,18 @@
 PI.config = {
   titulo: "Python Imobiliário",
   atividades: {
-    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "2":    { nome: "Atividade 2",  minutos: 7,  premios: [300, 200, 100], premio: "chocolate" },
-    "3":    { nome: "Atividade 3",  minutos: 9,  premios: [300, 200, 100], premio: "chocolate" },
-    "4a":   { nome: "Atividade 4a", minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "4b":   { nome: "Atividade 4b", minutos: 7,  premios: [300, 200, 100], premio: "chocolate" },
-    "5a":   { nome: "Atividade 5a", minutos: 6,  premios: [300, 200, 100], premio: "chocolate" },
-    "5b":   { nome: "Atividade 5b", minutos: 7,  premios: [300, 200, 100], premio: "chocolate" },
-    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], premio: "chocolate" },
-    "b1":   { nome: "Bônus 1",      minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "b2":   { nome: "Bônus 2",      minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "b3":   { nome: "Bônus 3",      minutos: 6,  premios: [300, 200, 100], premio: "chocolate" },
-    "b4":   { nome: "Bônus 4",      minutos: 7,  premios: [300, 200, 100], premio: "chocolate" }
+    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "2":    { nome: "Atividade 2",  minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "3":    { nome: "Atividade 3",  minutos: 9,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "4a":   { nome: "Atividade 4a", minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "4b":   { nome: "Atividade 4b", minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "5a":   { nome: "Atividade 5a", minutos: 6,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "5b":   { nome: "Atividade 5b", minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], acerto: 50,  premio: "1 Bis" },
+    "b1":   { nome: "Bônus 1",      minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "b2":   { nome: "Bônus 2",      minutos: 5,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "b3":   { nome: "Bônus 3",      minutos: 6,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" },
+    "b4":   { nome: "Bônus 4",      minutos: 7,  premios: [300, 200, 100], acerto: 50,  premio: "1 Bis" }
   },
   tempos: { intervalo: 10 },
   cronograma: [
@@ -28,7 +28,7 @@ PI.config = {
     { bloco: 2, inicioMin: 46, fimMin: 55, etapa: "Premiação final" },
     { bloco: 2, inicioMin: 55, fimMin: 55, etapa: "Plano B (só se sobrar tempo)" }
   ],
-  links: { envio: "", forms: "", compilador: "onecompiler.com/python" },
+  links: { envio: "", forms: "https://docs.google.com/forms/d/e/1FAIpQLSeFxoejzDTrEe3k31-K5hqDsC25UYP1vVp1lvL6kVZhO3q77Q/viewform", compilador: "onecompiler.com/python" },
   ministrantes: [
     { nome: "Enzo Kauê Batista Ferreira", secao: "", foto: "assets/fotos/enzo.jpg", cor: "#D7322B" },
     { nome: "Carlos Antonio Pessoa Neto", secao: "", foto: "assets/fotos/carlos.jpg", cor: "#1F4FA8" },
@@ -36,5 +36,49 @@ PI.config = {
     { nome: "Walter Lucas Barros da Conceição", secao: "", foto: "assets/fotos/walter.jpg", cor: "#EE8A2C" },
     { nome: "Gabriel Rodrigues Costa Ferreira", secao: "", foto: "assets/fotos/gabriel.jpg", cor: "#D9447C" }
   ],
-  aula: { inicio: "14:00" }
+  aula: { inicio: "14:00" },
+  // Inscritos no minicurso: entram sozinhos no placar quando ele está vazio (e ao zerar a partida).
+  // Só o nome; o telefone da lista da organização nunca entra no projeto.
+  inscritos: [
+    "Adriano Elias Porto Lustosa Filho",
+    "Alysson Queiroz",
+    "Ana Luisa Aguiar Rodrigues Silva",
+    "Andre Lucas De Jesus Soares",
+    "Danillo Carvalho",
+    "Davi Balbino Ferreira",
+    "Eduardo Antonio Pinheiro Santos",
+    "Felipe Borges",
+    "Felipe Galavotti Regamonte",
+    "Gabriel Chaves Paganotto",
+    "Geovanna Sousa Vasconcelos",
+    "Hugo Almeida Campos",
+    "Ian Brayan Telles",
+    "Isabel Scher Aguilar Dias",
+    "Isabela Barros De Oliveira",
+    "Isabella Rodrigues Carvalho",
+    "Italo Dias De Brito",
+    "Jefferson Lima Rodrigues",
+    "João Guilherme Pereira Aquino",
+    "João Pedro Ribeiro Dos Santos",
+    "Joao Vitor Souza Braga",
+    "José Augusto Fernandes Da Costa Barros",
+    "Júlio César Vieira de Souza",
+    "Kauã Pereira Silva",
+    "Luan Oliveira da Silva",
+    "Luan Ribeiro Nazaré",
+    "Luis Rodrigo Lima da Silva",
+    "Marcelo Henrique Pereira de Andrade",
+    "Milena Dias Alvares",
+    "Paulo Gosik Mascarenhas Moita",
+    "Pedro Henrique Tavares Magalhães",
+    "Pedro Lucas Soares Lira",
+    "Pedro Rocha",
+    "Pedro Vitor Aguiar Morais",
+    "Raquel Soares De Carvalho",
+    "Thiago Alencar Amaral",
+    "Vinícius Fírveda",
+    "Wendrey Matheus",
+    "Werner Heerdt Sehnem Júnior",
+    "Yoel Jesus Lagares"
+  ]
 };

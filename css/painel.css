@@ -48,6 +48,10 @@
 }
 textarea.placar-ui__campo { width: 100%; margin: 8px 0; resize: vertical; }
 .placar-ui__marca { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.placar-ui__busca { width: 100%; font-size: 1.15em; }
+.placar-ui__acerto { background: transparent; color: var(--cor-tinta); }
+.placar-ui__acerto--marcado { background: var(--cor-casa-verde); border-color: var(--cor-casa-verde); color: var(--cor-carta); }
+.placar-ui__posicao { padding: 4px 10px; font-weight: 700; white-space: nowrap; background: var(--cor-casa-amarelo); border: 2px solid var(--cor-tinta); }
 .placar-ui__botao {
   display: inline-flex;
   align-items: center;
@@ -112,3 +116,6 @@ body.pagina-painel {
 .pagina-painel .rotulo { font-size: 14px; }
 .painel__grade { grid-template-columns: 696px minmax(0, 1fr); }
 .painel__roteiro { max-height: 200px; }
+.plano-b { margin-top: 8px; padding: 6px 10px; border-left: 4px solid var(--cor-casa-azul); background: rgba(0, 0, 0, 0.04); }
+.plano-b__titulo { margin: 0 0 4px; font: 700 14px/1.2 var(--fonte-texto); text-transform: uppercase; letter-spacing: 0.08em; color: var(--cor-texto-suave); }
+.plano-b__lista { margin: 0; padding-left: 20px; font: 400 16px/1.35 var(--fonte-texto); }

@@ -114,6 +114,32 @@ test('validar recusa id de jogador com dígitos demais, slide absurdo e nome com
   assert.match(est.validar(controle, ATIVIDADES).erro, /nome/);
 });
 
+test('validar aceita acertos e revelado válidos e recusa os estragados', () => {
+  const bom = Object.assign(valido(), { acertos: { '1': ['j1'] }, revelado: 3 });
+  assert.deepEqual(est.validar(bom, ATIVIDADES), { ok: true });
+  const casos = [
+    [{ acertos: { '9': ['j1'] } }, /acerto/],
+    [{ acertos: { '1': ['j7'] } }, /acerto/],
+    [{ acertos: { '1': ['j1', 'j1'] } }, /acerto/],
+    [{ acertos: [] }, /acerto/],
+    [{ revelado: -1 }, /revelado/],
+    [{ revelado: 'x' }, /revelado/]
+  ];
+  for (const [mudanca, motivo] of casos) {
+    assert.match(est.validar(Object.assign(valido(), mudanca), ATIVIDADES).erro, motivo, JSON.stringify(mudanca));
+  }
+});
+
+test('placar salvo antes dos acertos ainda carrega, com acertos vazios e nada revelado', () => {
+  const antigo = valido();
+  delete antigo.acertos;
+  delete antigo.revelado;
+  const r = est.importar(JSON.stringify(antigo), ATIVIDADES);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.estado.acertos, {});
+  assert.equal(r.estado.revelado, null);
+});
+
 test('importar guarda só os campos do contrato e descarta o resto', () => {
   const texto = JSON.stringify(Object.assign(valido(), { extra: 1, jogadores: [{ id: 'j1', nome: 'Ana', acertou: true, ordem: 1, admin: true }], resultados: {} }))
     .replace('{', '{"__proto__": {"x": 1}, ');
@@ -122,5 +148,5 @@ test('importar guarda só os campos do contrato e descarta o resto', () => {
   assert.equal(r.estado.extra, undefined);
   assert.equal(r.estado.x, undefined);
   assert.deepEqual(r.estado.jogadores, [{ id: 'j1', nome: 'Ana', acertou: true, ordem: 1 }]);
-  assert.deepEqual(Object.keys(r.estado).sort(), ['cronometro', 'jogadores', 'melhorJogada', 'resultados', 'roleta', 'slide', 'som', 'versao']);
+  assert.deepEqual(Object.keys(r.estado).sort(), ['acertos', 'cronometro', 'jogadores', 'melhorJogada', 'resultados', 'revelado', 'roleta', 'slide', 'som', 'versao']);
 });

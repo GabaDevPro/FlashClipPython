@@ -121,6 +121,84 @@ test('ranking e top 3 ignoram atividade que não é do config, mesmo com nome he
   assert.deepEqual(pl.top3(e, 'constructor', ATIVIDADES).map((x) => x.valor), [0]);
 });
 
+test('inscrever cadastra os inscritos na ordem da lista, sem alterar o estado anterior', () => {
+  const antes = vazio();
+  const depois = pl.inscrever(antes, ['Ana Paula', '  Bruno  ', 'Carla']);
+  assert.equal(antes.jogadores.length, 0);
+  assert.deepEqual(depois.jogadores.map((j) => [j.id, j.nome, j.ordem]), [['j1', 'Ana Paula', 1], ['j2', 'Bruno', 2], ['j3', 'Carla', 3]]);
+});
+
+test('inscrever pula quem já está no placar e mantém jogadores e resultados', () => {
+  let e = comJogadores(['Diego', 'bruno']);
+  e = pl.registrarTop3(e, '1', ['j1']);
+  const depois = pl.inscrever(e, ['Bruno', 'Carla', 'carla ']);
+  assert.deepEqual(depois.jogadores.map((j) => j.nome), ['Diego', 'bruno', 'Carla']);
+  assert.deepEqual(depois.resultados, { '1': ['j1'] });
+});
+
+test('buscar acha pelo pedaço do nome, sem diferenciar acento nem maiúscula, e aceita mais de uma palavra', () => {
+  const e = comJogadores(['João Vitor Souza Braga', 'Júlio César', 'Ana Luisa', 'Joao Pedro']);
+  const nomes = (termo) => pl.buscar(e.jogadores, termo).map((j) => j.nome);
+  assert.deepEqual(nomes('joão'), ['João Vitor Souza Braga', 'Joao Pedro']);
+  assert.deepEqual(nomes('  JULIO '), ['Júlio César']);
+  assert.deepEqual(nomes('joao bra'), ['João Vitor Souza Braga']);
+  assert.deepEqual(nomes(''), ['João Vitor Souza Braga', 'Júlio César', 'Ana Luisa', 'Joao Pedro']);
+  assert.deepEqual(nomes('zé'), []);
+});
+
+test('entrar no top 3 coloca o jogador na próxima posição da atividade', () => {
+  let e = comJogadores(['Ana', 'Bruno', 'Carla', 'Diego']);
+  e = pl.entrarNoTop3(e, '1', 'j3');
+  e = pl.entrarNoTop3(e, '1', 'j1');
+  assert.deepEqual(e.resultados['1'], ['j3', 'j1']);
+  assert.throws(() => pl.entrarNoTop3(e, '1', 'j3'), /já está/);
+  e = pl.entrarNoTop3(e, '1', 'j2');
+  assert.throws(() => pl.entrarNoTop3(e, '1', 'j4'), /completo/);
+});
+
+const COM_ACERTO = Object.assign({}, ATIVIDADES, {
+  '1': { premios: [300, 200, 100], acerto: 50 }, boss: { premios: [500, 300, 100], acerto: 100 }
+});
+
+test('quem acerta fora do top 3 ganha os pontos de acerto da atividade', () => {
+  let e = comJogadores(['Ana', 'Bruno', 'Carla', 'Diego', 'Elisa']);
+  e = pl.registrarTop3(e, '1', ['j1', 'j2', 'j3']);
+  e = pl.alternarAcerto(e, '1', 'j4');
+  e = pl.alternarAcerto(e, 'boss', 'j4');
+  const r = pl.ranking(e, COM_ACERTO);
+  const total = (id) => r.find((x) => x.id === id).total;
+  assert.equal(total('j4'), 50 + 100);
+  assert.equal(total('j5'), 0);
+  assert.deepEqual(pl.candidatosSorteio(e).map((j) => j.id), ['j1', 'j2', 'j3', 'j4']);
+});
+
+test('alternar acerto tira na segunda vez e recusa quem já está no top 3 da atividade', () => {
+  let e = comJogadores(['Ana', 'Bruno']);
+  e = pl.registrarTop3(e, '1', ['j1']);
+  assert.throws(() => pl.alternarAcerto(e, '1', 'j1'), /top 3/);
+  e = pl.alternarAcerto(e, '1', 'j2');
+  assert.deepEqual(e.acertos, { '1': ['j2'] });
+  e = pl.alternarAcerto(e, '1', 'j2');
+  assert.deepEqual(e.acertos, {});
+});
+
+test('subir para o top 3 tira o acerto simples da mesma atividade, e remover o jogador limpa os acertos', () => {
+  let e = comJogadores(['Ana', 'Bruno']);
+  e = pl.alternarAcerto(e, '1', 'j1');
+  e = pl.alternarAcerto(e, '2', 'j1');
+  e = pl.entrarNoTop3(e, '1', 'j1');
+  assert.deepEqual(e.acertos, { '2': ['j1'] });
+  e = pl.removerJogador(e, 'j1');
+  assert.deepEqual(e.acertos, {});
+});
+
+test('empate em dinheiro e em 1ºs lugares divide a mesma posição', () => {
+  let e = comJogadores(['Ana', 'Bruno', 'Carla']);
+  e = pl.registrarTop3(e, '1', ['j1', 'j2']);
+  e = pl.registrarTop3(e, '2', ['j2', 'j1']);
+  assert.deepEqual(pl.ranking(e, ATIVIDADES).map((x) => [x.nome, x.posicao]), [['Ana', 1], ['Bruno', 1], ['Carla', 3]]);
+});
+
 test('adicionar recusa nome com caractere de controle ou de direção de texto', () => {
   assert.throws(() => pl.adicionarJogador(vazio(), 'Ana‮'), /caractere/);
   assert.throws(() => pl.adicionarJogador(vazio(), 'A​na'), /caractere/);

@@ -15,6 +15,7 @@ PI.secao({
       n: 16,
       layout: "conceito",
       titulo: "Variável: o envelope com etiqueta",
+      planoB: ["Variável é um envelope com etiqueta: saldo é o nome, 1500 é o que tem dentro.", "O = guarda o valor na variável. Não é igual de matemática.", "print(saldo) sem aspas mostra o valor; com aspas mostraria a palavra saldo."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -38,6 +39,7 @@ print(saldo)`,
         { rotulo: "float", titulo: "decimal", texto: "o aluguel" },
         { rotulo: "bool", titulo: "verdadeiro ou falso", texto: "diz se está preso" }
       ],
+      planoB: ["str é texto (entre aspas), int é número inteiro, float tem vírgula (com ponto) e bool é verdadeiro ou falso.", "O # é comentário: só lembra o tipo de cada ficha.", "True e False começam com maiúscula e não levam aspas."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -55,6 +57,7 @@ preso = False      # bool`,
       n: 18,
       layout: "conceito",
       titulo: "Ao vivo: qual é o tipo?",
+      planoB: ["type(...) pergunta ao Python que tipo é aquele valor.", "37.5 é float. Já \"1500\" com aspas é str, mesmo parecendo número.", "Aspas mudam o tipo: número entre aspas vira texto."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -96,6 +99,7 @@ False`
       n: 20,
       layout: "enunciado",
       titulo: "Atividade 2: versão fácil",
+      planoB: ["Os ___ são buracos: troque cada um pelo valor certo.", "Texto vai entre aspas, número inteiro não, e False começa com maiúscula.", "O print(___) pede o nome da variável, sem aspas."],
       codigo: [
         {
           rotulo: "Esqueleto",
@@ -117,6 +121,7 @@ print(___)`
       n: 21,
       layout: "resposta",
       titulo: "Atividade 2: resposta e ranking",
+      planoB: ["Cada variável guarda um tipo: str, int, float e bool.", "print(nome) sem aspas mostra o que está guardado na variável.", "Com aspas, print(\"nome\") mostraria a palavra nome."],
       codigo: [
         {
           rotulo: "Gabarito",

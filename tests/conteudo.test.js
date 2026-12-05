@@ -13,7 +13,7 @@ const ARQUIVO_CONFIG = path.join(RAIZ, 'conteudo', 'config.js');
 const LAYOUTS = [
   'capa', 'ministrantes', 'regras', 'instrucoes', 'algoritmo', 'atualizacao', 'conceito',
   'cartas', 'erro', 'enunciado', 'resposta', 'recap', 'ranking', 'intervalo',
-  'impacto', 'premios', 'proximos', 'encerramento',
+  'impacto', 'premios', 'proximos', 'encerramento', 'patrocinadores',
 ];
 const MAX_LINHAS_TEXTO = 3;
 const REGEX_EMOJI = /\p{Extended_Pictographic}|‍|️/u;
@@ -49,15 +49,15 @@ const { secoes, config } = carregarConteudo();
 const slides = secoes.flatMap((s) => s.slides);
 const porNumero = (n) => slides.find((s) => s.n === n);
 
-const PRIMEIRO_EXTRA = 62;
-const ULTIMO_EXTRA = 71;
+const PRIMEIRO_EXTRA = 63;
+const ULTIMO_EXTRA = 72;
 
-test('o conteúdo tem 11 seções e 71 slides no total', () => {
+test('o conteúdo tem 11 seções e 72 slides no total', () => {
   assert.equal(secoes.length, 11);
-  assert.equal(slides.length, 71);
+  assert.equal(slides.length, 72);
 });
 
-test('os slides vão de 1 a 71 sem pular e sem letra', () => {
+test('os slides vão de 1 a 72 sem pular e sem letra', () => {
   assert.deepEqual(slides.map((s) => s.n), Array.from({ length: ULTIMO_EXTRA }, (_, i) => i + 1));
 });
 
@@ -97,6 +97,20 @@ test('o plano B fica numa seção própria depois do Obrigado, com 4 desafios b�
     const daAtividade = extras.slides.filter((s) => s.atividade === id);
     assert.deepEqual(Array.from(daAtividade, (s) => s.layout), ['enunciado', 'resposta'], `bônus ${id}`);
     assert.ok(daAtividade[1].codigo[0].testes.length > 0, `gabarito do bônus ${id} sem teste`);
+  }
+});
+
+test('o slide 61, antes do Obrigado, agradece os patrocinadores por cota', () => {
+  const s = porNumero(61);
+  assert.equal(s.layout, 'patrocinadores');
+  assert.equal(porNumero(62).layout, 'encerramento');
+  assert.deepEqual(Array.from(s.cotas, (c) => [c.nome, c.marcas.length]), [['Ouro', 3], ['Prata', 5], ['Bronze', 7]]);
+  const marcas = Array.from(s.cotas).flatMap((c) => Array.from(c.marcas));
+  for (const m of marcas) {
+    assert.ok(m.nome && m.nome.trim(), 'marca sem nome');
+    assert.ok(m.logo || m.instagram, `${m.nome} sem logo e sem Instagram`);
+    if (m.instagram) { assert.match(m.instagram, /^@[a-z0-9._]+$/, `Instagram de ${m.nome}`); }
+    if (m.logo) { assert.ok(fs.existsSync(path.join(RAIZ, m.logo)), 'logo não existe: ' + m.logo); }
   }
 });
 
@@ -157,14 +171,23 @@ test('o slide 60 mostra o link e o QR code do Forms, e nenhum outro slide tem QR
   assert.deepEqual(slides.filter((s) => s.qr !== undefined).map((s) => s.n), [60]);
 });
 
-test('o prêmio do 1º lugar de cada atividade é chocolate', () => {
-  assert.ok(Object.values(config.atividades).every((a) => /chocolate/i.test(a.premio)));
+test('o top 3 de cada atividade ganha 1 Bis e quem acerta depois do top 3 também pontua', () => {
+  assert.ok(Object.values(config.atividades).every((a) => a.premio === '1 Bis'));
+  assert.ok(Object.values(config.atividades).every((a) => a.acerto > 0 && a.acerto < a.premios[2]));
 });
 
 test('o config tem as 8 atividades, os 4 bônus do plano B e 5 ministrantes com cores diferentes', () => {
   assert.deepEqual(Object.keys(config.atividades).sort(), ['1', '2', '3', '4a', '4b', '5a', '5b', 'b1', 'b2', 'b3', 'b4', 'boss']);
   assert.equal(config.ministrantes.length, 5);
   assert.equal(new Set(config.ministrantes.map((m) => m.cor)).size, 5);
+});
+
+test('o config tem os 40 inscritos, só com nome (sem telefone) e todos aceitos pelo placar', () => {
+  const placar = require('../js/logica/placar.js');
+  assert.equal(config.inscritos.length, 40);
+  assert.ok(config.inscritos.every((nome) => !/\d/.test(nome)), 'inscrito com número no nome');
+  const cadastrados = placar.inscrever({ jogadores: [], resultados: {} }, config.inscritos);
+  assert.equal(cadastrados.jogadores.length, 40, 'nome repetido na lista de inscritos');
 });
 
 test('o cronograma segue o programa do evento: bloco 1 de 80 min, intervalo de 10 e bloco 2 de 55', () => {
@@ -182,5 +205,15 @@ test('cada seção ocupa a mesma janela da linha correspondente do cronograma', 
     const linha = config.cronograma.find((c) => c.bloco === s.bloco && c.inicioMin === s.inicioMin);
     assert.ok(linha, `seção ${s.id} sem linha no cronograma`);
     assert.equal(linha.fimMin, s.fimMin, `seção ${s.id}`);
+  }
+});
+
+test('todo slide com código python tem planoB com 2 a 4 textos não vazios', () => {
+  const comPython = slides.filter((s) => Array.from(s.codigo || []).some((b) => b.linguagem === 'python'));
+  assert.ok(comPython.length > 0);
+  for (const s of comPython) {
+    const plano = Array.from(s.planoB || []);
+    assert.ok(plano.length >= 2 && plano.length <= 4, `slide ${s.n}: planoB precisa de 2 a 4 textos`);
+    plano.forEach((t) => assert.ok(typeof t === 'string' && t.trim().length > 0 && t.length <= 130, `slide ${s.n}: texto do planoB vazio ou longo`));
   }
 });

@@ -6,14 +6,14 @@ PI.secao({
   fimMin: 55,
   slides: [
     {
-      n: 62,
+      n: 63,
       layout: "atualizacao",
       titulo: "Rodada bônus",
       texto: ["Sobrou tempo? O banqueiro abriu mais quatro rodadas valendo dinheiro."],
       fala: "Só se sobrar tempo. Cada bônus usa um assunto: o 1 pode entrar depois do slide 29, o 2 depois do 40, o 3 e o 4 depois do 51. Para voltar ao roteiro, aperte G, o número do slide e Enter (ex.: G 5 7 Enter para o ranking final)."
     },
     {
-      n: 63,
+      n: 64,
       layout: "enunciado",
       titulo: "Bônus 1: o recibo",
       texto: [
@@ -30,9 +30,10 @@ PI.secao({
       atividade: "b1"
     },
     {
-      n: 64,
+      n: 65,
       layout: "resposta",
       titulo: "Bônus 1: resposta e ranking",
+      planoB: ["input devolve texto, e aqui não precisa de int: só vamos colar texto.", "O + junta as partes do recibo, e o espaço dentro das aspas conta.", "Se fosse número, teria que usar str(...) para colar."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -48,9 +49,10 @@ print("Recibo: " + nome + " pagou R$ " + aluguel)`,
       fala: "O aluguel veio do input, então já é texto: dá para concatenar direto, sem str()."
     },
     {
-      n: 65,
+      n: 66,
       layout: "conceito",
       titulo: "%: o resto da divisão",
+      planoB: ["% dá o resto da divisão: 7 dividido por 2 sobra 1.", "Resto 0 é número par; resto 1 é ímpar.", "Os # ao lado são comentários só para lembrar o resultado."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -65,7 +67,7 @@ print(8 % 2)   # sobra 0: par`,
       fala: "O % dá o que sobra da divisão. Se o número dividido por 2 não deixa resto, ele é par."
     },
     {
-      n: 66,
+      n: 67,
       layout: "enunciado",
       titulo: "Bônus 2: par ou ímpar",
       texto: [
@@ -82,9 +84,10 @@ print(8 % 2)   # sobra 0: par`,
       atividade: "b2"
     },
     {
-      n: 67,
+      n: 68,
       layout: "resposta",
       titulo: "Bônus 2: resposta e ranking",
+      planoB: ["% 2 dá o resto da divisão por 2: 0 é par, 1 é ímpar.", "== 0 compara se o resto é zero; = sozinho guardaria valor.", "input devolve texto, por isso int(...) no dado."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -104,7 +107,7 @@ else:
       atividade: "b2"
     },
     {
-      n: 68,
+      n: 69,
       layout: "enunciado",
       titulo: "Bônus 3: a tabuada",
       texto: [
@@ -125,9 +128,10 @@ else:
       atividade: "b3"
     },
     {
-      n: 69,
+      n: 70,
       layout: "resposta",
       titulo: "Bônus 3: resposta e ranking",
+      planoB: ["range(1, 6) gera 1, 2, 3, 4 e 5: o 6 não entra.", "vezes * aluguel multiplica a volta atual pelo aluguel.", "O print com vírgulas mostra texto e números na mesma linha."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -150,7 +154,7 @@ for vezes in range(1, 6):
       atividade: "b3"
     },
     {
-      n: 70,
+      n: 71,
       layout: "enunciado",
       titulo: "Bônus 4: o terreno",
       texto: [
@@ -172,9 +176,10 @@ Comprou o terreno em 5 turnos!`
       atividade: "b4"
     },
     {
-      n: 71,
+      n: 72,
       layout: "resposta",
       titulo: "Bônus 4: resposta e ranking",
+      planoB: ["while saldo < 1000 repete enquanto o saldo for menor que 1000.", "Cada volta soma 200 ao saldo e 1 ao contador de turnos.", "Quando o saldo chega a 1000, a condição vira falsa e o laço para."],
       codigo: [
         {
           rotulo: "Gabarito",

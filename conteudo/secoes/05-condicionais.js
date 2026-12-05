@@ -24,6 +24,7 @@ PI.secao({
         { rotulo: ">=", texto: "maior ou igual" },
         { rotulo: "<=", texto: "menor ou igual" }
       ],
+      planoB: ["Comparação responde só True ou False: verdadeiro ou falso.", "= guarda valor, == compara se são iguais.", "> é maior, >= é maior ou igual: 200 >= 500 é False."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -55,6 +56,7 @@ False`,
       n: 33,
       layout: "conceito",
       titulo: "if / else: tirou dupla?",
+      planoB: ["if pergunta: se os dados forem iguais, faz o que está recuado embaixo.", "else é o caminho contrário: roda quando o if deu False.", "Dois pontos no fim do if e do else, e == compara os dois dados."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -79,6 +81,7 @@ else:
       layout: "erro",
       titulo: "Onde está o erro?",
       destaque: "Indentação!!!",
+      planoB: ["Os 4 espaços de recuo dizem o que fica dentro do if e do else.", "Sem recuo, o Python não sabe qual linha pertence a qual caminho.", "Esse erro se chama IndentationError."],
       codigo: [
         {
           rotulo: "Sem o recuo",
@@ -108,6 +111,7 @@ IndentationError: expected an indented block after 'if' statement on line 3`,
         "Tudo no mesmo recuo faz parte do mesmo bloco.",
         "Voltou para a margem? Saiu do if e roda sempre."
       ],
+      planoB: ["O recuo manda: linhas recuadas pertencem ao if ou ao else.", "As duas linhas recuadas rodam juntas quando os dados são iguais.", "O print sem recuo no fim roda sempre, em qualquer caminho."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -152,6 +156,7 @@ Fim do turno`,
       n: 37,
       layout: "resposta",
       titulo: "Atividade 4a: resposta e ranking",
+      planoB: ["input devolve texto, por isso int(...) no saldo e no preço.", "saldo >= preco compara: maior ou igual compra a propriedade.", "if roda a compra; else mostra que o saldo não deu."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -179,6 +184,7 @@ else:
         { texto: "Fica zerado" },
         { texto: "Não dá" }
       ],
+      planoB: ["elif é um terceiro caminho, entre o if e o else.", "O Python testa de cima para baixo e para no primeiro verdadeiro.", "else é o resto: roda quando nenhuma condição acima deu certo."],
       codigo: [
         {
           rotulo: "Estrutura",
@@ -214,6 +220,7 @@ else:
       n: 40,
       layout: "resposta",
       titulo: "Atividade 4b: resposta e ranking",
+      planoB: ["O if > cobre saldo maior que o preço; o elif == cobre saldo igual.", "Com == o saldo fica zerado, mas ainda compra.", "Se nenhum deu certo, cai no else: saldo insuficiente."],
       codigo: [
         {
           rotulo: "Gabarito",

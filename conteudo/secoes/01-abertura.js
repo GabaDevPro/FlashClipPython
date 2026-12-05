@@ -62,10 +62,10 @@ PI.secao({
       titulo: "Regras do jogo",
       itens: [
         { texto: "Cada um de vocês é um jogador." },
-        { texto: "Acertar uma atividade rende dinheiro (R$ 300 para o 1º, R$ 200 para o 2º, R$ 100 para o 3º)." },
-        { texto: "Quem terminar mais rico é o Magnata da Liga." }
+        { texto: "Acertou, ganha dinheiro do jogo: R$ 300 para o 1º, R$ 200 para o 2º, R$ 100 para o 3º e R$ 50 para quem acertar depois." },
+        { texto: "O 1º, o 2º e o 3º de cada atividade ganham 1 Bis. O Magnata da Liga leva uma caixa inteira." }
       ],
-      fala: "Avise que o 1º de cada atividade ganha prêmio na hora e que todo mundo que acertar entra nos sorteios."
+      fala: "Avise: o top 3 de cada atividade ganha 1 Bis cada; quem termina depois do top 3 ganha R$ 50 no ranking, então vale terminar mesmo atrasado; quem responder certo as perguntas que a gente fizer também ganha 1 Bis. No fim, o Magnata leva uma caixa inteira e tem um sorteio que vale outra caixa."
     },
     {
       n: 7,

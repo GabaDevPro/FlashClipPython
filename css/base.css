@@ -12,6 +12,8 @@ body {
   font: var(--texto-corpo);
   color: var(--cor-tinta);
 }
+/* Janela do projetor: cursor some depois de um tempo parado (js/ui/app.js). */
+body.sem-cursor, body.sem-cursor * { cursor: none; }
 
 .palco {
   position: absolute;

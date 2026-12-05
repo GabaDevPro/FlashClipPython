@@ -23,7 +23,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 
 | Campo | Tipo | Obrigatório | Uso |
 |---|---|---|---|
-| `n` | número ou texto | sim | Número inteiro, em sequência de 1 a 71, sem letra (`9`) |
+| `n` | número ou texto | sim | Número inteiro, em sequência de 1 a 72, sem letra (`9`) |
 | `layout` | texto | sim | Um dos modelos da seção 3 |
 | `titulo` | texto | sim | Título na tela |
 | `texto` | lista de textos | não | Até 3 linhas na tela, fora o código |
@@ -32,6 +32,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 | `fala` | texto | não | Só no painel do apresentador |
 | `interacao` | texto | não | Só no painel |
 | `resposta` | texto | não | Só no painel (e no PDF, quando for gabarito) |
+| `planoB` | lista de textos | não | Só no painel: 2 a 4 tópicos curtos (até cerca de 120 caracteres) para explicar de novo o código do slide sem voltar slides. Todo slide com bloco `python` tem; aparece abaixo da fala e na cola do OneCompiler (tecla O) |
 | `atividade` | texto | não | Id da atividade em `config.js` (`"1"`, `"4a"`, `"boss"`). Liga cronômetro, top 3 e prêmio |
 | `apoio` | booleano | não | Slide de apoio (versão fácil, lacunas, dicas): cronômetro pequeno no canto |
 | `ranking` | `"parcial"` ou `"final"` | não | Slides 37 e 52 |
@@ -45,12 +46,13 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 | `imagem` | texto | não | Modelo `conceito`: caminho de uma foto local (`assets/img/...`) ao lado do texto |
 | `credito` | texto | não | Legenda com o crédito da `imagem` (autor e licença) |
 | `cronometro` | texto | não | Id de tempo avulso do config (`"intervalo"`) |
+| `cotas` | lista | não | Modelo `patrocinadores` (slide 61): `{ nome, cor, marcas: [{ nome, instagram, logo }] }`. `nome` da cota é `"Ouro"`, `"Prata"` ou `"Bronze"`; `cor` é uma cor de casa (`"amarelo"`, `"celeste"`, `"laranja"`); cada marca tem o `nome` (texto alternativo da logo), o `instagram` (`"@perfil"`, opcional) e a `logo` (`assets/patrocinio/...`, opcional); marca sem logo mostra o nome escrito |
 
 ## 3. Modelos (`layout`)
 
-`capa`, `ministrantes`, `regras`, `instrucoes`, `algoritmo`, `atualizacao`, `conceito`, `cartas`, `erro`, `enunciado`, `resposta`, `recap`, `ranking`, `intervalo`, `impacto`, `premios`, `proximos`, `encerramento`.
+`capa`, `ministrantes`, `regras`, `instrucoes`, `algoritmo`, `atualizacao`, `conceito`, `cartas`, `erro`, `enunciado`, `resposta`, `recap`, `ranking`, `intervalo`, `impacto`, `premios`, `proximos`, `encerramento`, `patrocinadores`.
 
-`cartas` cobre os slides 3, 17 e 32 (quatro cartas). `recap` é o slide 41 (módulos como propriedades compradas). `instrucoes` cobre os slides 7 (compilador: link e passos), 8 (como mostrar a resposta) e 60 (Forms, com QR code). A abertura segue a ordem pedida pela professora: capa, ministrantes, onde o Python é usado, história, algoritmo, regras, compilador e como mostrar a resposta. A seção `11-extras` (slides 62 a 71) é o plano B: fica depois do Obrigado, com os bônus `b1` a `b4` no config, e tem a linha "Plano B" de duração zero no cronograma.
+`cartas` cobre os slides 3, 17 e 32 (quatro cartas). `recap` é o slide 41 (módulos como propriedades compradas). `instrucoes` cobre os slides 7 (compilador: link e passos), 8 (como mostrar a resposta) e 60 (Forms, com QR code). A abertura segue a ordem pedida pela professora: capa, ministrantes, onde o Python é usado, história, algoritmo, regras, compilador e como mostrar a resposta. `patrocinadores` é o slide 61, antes do Obrigado. A seção `11-extras` (slides 63 a 72) é o plano B: fica depois do Obrigado, com os bônus `b1` a `b4` no config, e tem a linha "Plano B" de duração zero no cronograma.
 
 ## 4. Bloco de código
 
@@ -78,18 +80,19 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 PI.config = {
   titulo: "Python Imobiliário",
   atividades: {
-    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], premio: "chocolate" },
-    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], premio: "chocolate" }
+    "1":    { nome: "Atividade 1",  minutos: 5,  premios: [300, 200, 100], acerto: 50, premio: "1 Bis" },
+    "boss": { nome: "Boss",         minutos: 15, premios: [500, 300, 100], acerto: 50, premio: "1 Bis" }
   },
   tempos: { intervalo: 10 },
   cronograma: [ { bloco: 1, inicioMin: 0, fimMin: 7, etapa: "Abertura" } ],
   links: { envio: "", forms: "", compilador: "onecompiler.com/python" },
   ministrantes: [ { nome: "Ministrante 1", secao: "Abertura", foto: "", cor: "" } ],
-  aula: { inicio: "14:00" }
+  aula: { inicio: "14:00" },
+  inscritos: [ "Nome Completo" ]
 };
 ```
 
-`premios` são os pontos em dinheiro fictício do ranking; `premio` é o prêmio físico do 1º lugar (chocolate). Link vazio mostra "link pendente". Foto vazia desenha o peão na cor do ministrante. Os slides `ministrantes` (2) e `encerramento` (56) mostram os nomes de `ministrantes` direto do config, sem repetir na seção.
+`premios` são os pontos em dinheiro fictício do top 3; `acerto` é o que ganha cada um que acerta depois do top 3; `premio` é o prêmio físico do 1º lugar (1 Bis). Link vazio mostra "link pendente". Foto vazia desenha o peão na cor do ministrante. Os slides `ministrantes` (2) e `encerramento` (56) mostram os nomes de `ministrantes` direto do config, sem repetir na seção. `inscritos` é a lista de nomes da organização (sem telefone): com o placar vazio, eles entram sozinhos ao abrir (`PI.placar.inscrever`), e "Zerar partida" volta para essa lista. No telão o ranking só mostra quem já ganhou dinheiro.
 
 ## 6. Estado (localStorage, chave `pi:estado:v1`)
 
@@ -108,9 +111,13 @@ PI.config = {
   },
   roleta: { semRepetir: true, sorteados: ["j3"] },
   melhorJogada: null,              // id do jogador
-  som: true
+  som: true,
+  acertos: { "1": ["j4", "j5"] },  // quem acertou depois do top 3, por atividade (vale `acerto` do config)
+  revelado: null                   // índice do slide com a saída escondida já revelada (31, 34 e 35)
 }
 ```
+
+`acertos` e `revelado` são opcionais na leitura: placar salvo antes deles carrega com `{}` e `null`. `jogadores[].acertou` é a marca manual "sorteio" do placar; o sorteio vale para quem tem a marca, está em algum top 3 ou em `acertos`. No ranking, empate em dinheiro e em 1ºs lugares divide a posição (1, 1, 3).
 
 - Funções de `js/logica/` recebem o estado e devolvem um novo, sem mutação.
 - O restante do cronômetro rodando é sempre `terminaEm - agora`.
@@ -126,8 +133,12 @@ As duas janelas (`index.html` e `apresentador.html`) leem e escrevem o mesmo est
 - Só a janela principal toca o aviso sonoro do cronômetro; a roleta anima só na principal.
 - `estado.roleta.ultimo` (`{ id, em }`) marca o último sorteio; a principal anima quando `em` muda.
 - `estado.melhorJogada` guarda o id escolhido no painel e aparece no slide 51.
+- `estado.revelado`: o "próximo" (principal ou painel) num slide com `revelarSaida` primeiro grava o índice aqui, e a principal mostra a saída; o segundo troca de slide, e trocar de slide volta para `null`.
+- Teste de som: o painel grava `pi:som:pedido` (horário em ms); a principal toca o aviso, se o áudio já foi liberado por um clique ou tecla nela, e responde em `pi:som:resposta` com `{ pedido, ok }`.
+- `pi:inicio` (`"HH:MM"`, só no painel) é o horário marcado no botão "Aula começou agora"; sem ele, vale `config.aula.inicio`.
+- Placar salvo inválido é copiado para `pi:estado:v1:invalido` antes de ser trocado pelo inicial.
 
-Teclas da janela principal: setas, Page Up/Down, espaço, Home/End, G + número, F, ?, C (cronômetro), M (+1 min), Z (zerar), S (som), L (placar), R (roleta), P (painel). O painel aceita as mesmas, menos F, ? e P.
+Teclas da janela principal: setas, Page Up/Down, espaço, Home/End, G + número, F, ?, C (cronômetro), M (+1 min), Z (zerar), S (som), L (placar), R (roleta), P (painel). O painel aceita as mesmas, menos F, ? e P. E pede confirmação antes de entrar no modo edição; R durante o giro é recusado.
 
 ## 8. Modo ao vivo (tecla O)
 

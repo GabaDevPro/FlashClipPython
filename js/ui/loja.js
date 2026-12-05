@@ -4,6 +4,7 @@
 
   var PI = raiz.PI;
   var CHAVE = 'pi:estado:v1';
+  var CHAVE_INVALIDO = CHAVE + ':invalido';
   var MAX_PILHA = 30;
   var TEMPO_AVISO_MS = 4000;
   var atual = null;
@@ -43,14 +44,37 @@
     }
   }
 
+  // O placar salvo fora do formato fica guardado à parte antes de ser substituído: nada some de vez.
+  function guardarInvalido(texto) {
+    if (typeof texto !== 'string') { return; }
+    try {
+      raiz.localStorage.setItem(CHAVE_INVALIDO, texto);
+    } catch (erro) {
+      console.error('Não deu para guardar o placar inválido em ' + CHAVE_INVALIDO + ':', erro.message);
+    }
+  }
+
   function iniciar(config) {
     atividades = config.atividades;
     tempos = config.tempos;
-    var r = PI.estado.carregar(ler(), atividades, tempos);
+    var salvo = ler();
+    var r = PI.estado.carregar(salvo, atividades, tempos);
     atual = r.estado;
     if (r.aviso) {
+      guardarInvalido(salvo);
       console.error(r.aviso);
       avisar(r.aviso, 'erro');
+    }
+    // Placar vazio: entram os inscritos do config. Com alguém já cadastrado, nada muda.
+    if (!atual.jogadores.length && config.inscritos && config.inscritos.length) {
+      try {
+        atual = PI.placar.inscrever(atual, config.inscritos);
+        gravar(atual);
+      } catch (erro) {
+        // Nome inválido editado à mão no config: a apresentação abre com o placar vazio.
+        console.error('Lista de inscritos inválida:', erro.message);
+        avisar('A lista de inscritos tem um nome inválido. Cadastre os jogadores pelo placar (L).', 'erro');
+      }
     }
     return atual;
   }
