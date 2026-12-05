@@ -15,6 +15,7 @@ PI.secao({
       n: 23,
       layout: "conceito",
       titulo: "input: o banqueiro pergunta",
+      planoB: ["input faz o banqueiro perguntar e esperar o jogador digitar.", "O texto entre aspas é a pergunta que aparece na tela.", "O que a pessoa digita fica guardado na variável dado."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -31,6 +32,7 @@ print(dado)`,
       n: 24,
       layout: "conceito",
       titulo: "A pegadinha",
+      planoB: ["input sempre devolve texto, mesmo se você digitar um número.", "Com texto, o + cola: \"3\" + \"4\" vira \"34\", não 7.", "Por isso a soma dos dados deu errado."],
       codigo: [
         {
           rotulo: "Código ao vivo",
@@ -49,6 +51,7 @@ print(a + b)`,
       n: 25,
       layout: "conceito",
       titulo: "Concatenação: juntando textos",
+      planoB: ["O + entre textos junta os pedaços, como colar etiquetas.", "Saldo é número: str(saldo) vira texto para poder ser colado.", "Espaço dentro das aspas conta: sem ele, as palavras ficam grudadas."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -69,6 +72,7 @@ Saldo: 1500` }]
       n: 26,
       layout: "conceito",
       titulo: "int(): o conversor",
+      planoB: ["int(...) transforma o texto digitado em número inteiro.", "Agora o + soma de verdade: 3 + 4 vira 7.", "Leia de dentro para fora: o input pergunta, o int converte."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -86,6 +90,7 @@ print(a + b)`,
       n: 27,
       layout: "conceito",
       titulo: "Operadores: o caixa do banco",
+      planoB: ["+ soma, - subtrai e * multiplica.", "/ divide e sempre devolve número com ponto, como 25.0.", "O resultado vai para a variável: saldo = 1500 + 200 deixa saldo valendo 1700."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -122,6 +127,7 @@ Aluguel da companhia: 70`
       n: 29,
       layout: "resposta",
       titulo: "Atividade 3: resposta e ranking",
+      planoB: ["input devolve texto, por isso int(input(...)) nos dados.", "total = dado1 + dado2 soma os dois dados; aluguel = total * 10.", "No print, a vírgula separa o texto do valor e põe um espaço entre eles."],
       codigo: [
         {
           rotulo: "Gabarito",

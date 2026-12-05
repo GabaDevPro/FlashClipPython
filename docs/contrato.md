@@ -32,6 +32,7 @@ Regras do arquivo: só objetos literais e template strings sem `${}`. Nada de l�
 | `fala` | texto | não | Só no painel do apresentador |
 | `interacao` | texto | não | Só no painel |
 | `resposta` | texto | não | Só no painel (e no PDF, quando for gabarito) |
+| `planoB` | lista de textos | não | Só no painel: 2 a 4 tópicos curtos (até cerca de 120 caracteres) para explicar de novo o código do slide sem voltar slides. Todo slide com bloco `python` tem; aparece abaixo da fala e na cola do OneCompiler (tecla O) |
 | `atividade` | texto | não | Id da atividade em `config.js` (`"1"`, `"4a"`, `"boss"`). Liga cronômetro, top 3 e prêmio |
 | `apoio` | booleano | não | Slide de apoio (versão fácil, lacunas, dicas): cronômetro pequeno no canto |
 | `ranking` | `"parcial"` ou `"final"` | não | Slides 37 e 52 |

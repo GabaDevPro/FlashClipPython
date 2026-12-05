@@ -219,6 +219,14 @@
     return partes;
   }
 
+  // Plano B: tópicos para explicar de novo o código do slide, sem voltar slides.
+  function blocoPlanoB(slide) {
+    var topicos = slide && Array.isArray(slide.planoB) ? slide.planoB : [];
+    if (!topicos.length) { return null; }
+    var lista = P.el('ul', 'plano-b__lista', topicos.map(function (t) { return P.txt('li', '', t); }));
+    return P.el('section', 'plano-b', [P.txt('h3', 'plano-b__titulo', 'Plano B: se precisar voltar ao básico'), lista]);
+  }
+
   function desenharCola() {
     var i = indiceAtual();
     if (!ui.cola || ui.slideDaCola === i) { return; }
@@ -242,6 +250,8 @@
         conteudo.push(P.txt('p', 'cola__aviso', 'Este slide não tem código. O próximo é o do slide ' + slides[j].n + ': ' + slides[j].titulo + '.'));
       }
       PI.aoVivo.codigosDoSlide(slides[j]).forEach(function (bloco) { conteudo = conteudo.concat(blocoDaCola(bloco)); });
+      var planoB = blocoPlanoB(slides[j]);
+      if (planoB) { conteudo.push(planoB); }
       var k = PI.aoVivo.proximoComCodigo(slides, j + 1);
       if (k >= 0) { conteudo.push(P.txt('p', 'cola__aviso', 'Depois: slide ' + slides[k].n + ', ' + slides[k].titulo + '.')); }
     }
@@ -341,6 +351,7 @@
 
   PI.aoVivoUi = {
     iniciar: iniciar,
+    planoB: blocoPlanoB,
     alternar: alternar,
     fechar: fechar,
     ajustar: ajustar,

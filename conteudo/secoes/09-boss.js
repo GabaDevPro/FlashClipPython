@@ -51,6 +51,7 @@ Magnata!`
       n: 55,
       layout: "enunciado",
       titulo: "Boss: versão com lacunas",
+      planoB: ["Os ___ são buracos: o saldo inicial, o limite do range, o operador e o preço.", "range(1, 4) dá 3 rodadas, porque o último número não entra.", "O if compara saldo com preço; o recuo diz o que fica dentro do for e do if."],
       codigo: [
         {
           rotulo: "Esqueleto",
@@ -79,6 +80,7 @@ else:
       n: 56,
       layout: "resposta",
       titulo: "Boss: resposta e ranking",
+      planoB: ["saldo = 1500 guarda o dinheiro; cada compra desconta o preço.", "O for repete 3 rodadas, e dentro dele o if decide se compra.", "No fim, saldo >= 500 decide entre Magnata e falência."],
       codigo: [
         {
           rotulo: "Gabarito",

@@ -207,3 +207,13 @@ test('cada seção ocupa a mesma janela da linha correspondente do cronograma', 
     assert.equal(linha.fimMin, s.fimMin, `seção ${s.id}`);
   }
 });
+
+test('todo slide com código python tem planoB com 2 a 4 textos não vazios', () => {
+  const comPython = slides.filter((s) => Array.from(s.codigo || []).some((b) => b.linguagem === 'python'));
+  assert.ok(comPython.length > 0);
+  for (const s of comPython) {
+    const plano = Array.from(s.planoB || []);
+    assert.ok(plano.length >= 2 && plano.length <= 4, `slide ${s.n}: planoB precisa de 2 a 4 textos`);
+    plano.forEach((t) => assert.ok(typeof t === 'string' && t.trim().length > 0 && t.length <= 130, `slide ${s.n}: texto do planoB vazio ou longo`));
+  }
+});

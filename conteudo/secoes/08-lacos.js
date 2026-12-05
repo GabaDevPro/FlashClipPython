@@ -15,6 +15,7 @@ PI.secao({
       n: 45,
       layout: "conceito",
       titulo: "Do jeito cansativo",
+      planoB: ["Sem laço, repetir cinco vezes é copiar e colar cinco linhas.", "Se fossem 100 rodadas, ficaria enorme e fácil de errar.", "O laço resolve isso: escreve uma vez e repete."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -38,6 +39,7 @@ Rodada 5`,
       n: 46,
       layout: "conceito",
       titulo: "for: dando voltas no tabuleiro",
+      planoB: ["for repete o bloco recuado, uma volta de cada vez.", "range(1, 4) gera 1, 2 e 3: o último número não entra.", "A variável volta muda a cada passada: 1, depois 2, depois 3."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -74,6 +76,7 @@ Rodada 5`
       n: 48,
       layout: "resposta",
       titulo: "Atividade 5a: resposta e ranking",
+      planoB: ["range(1, 6) gera 1, 2, 3, 4 e 5: o 6 não entra.", "A variável rodada vale um número diferente a cada volta.", "O print recuado repete junto com o for."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -94,6 +97,7 @@ Rodada 5`,
       n: 49,
       layout: "conceito",
       titulo: "while: enquanto tiver dinheiro",
+      planoB: ["while repete enquanto a condição for verdadeira.", "A cada volta o saldo perde 100: 300, 200, 100.", "Quando saldo chega a 0, a condição saldo > 0 vira falsa e o laço para."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -134,6 +138,7 @@ Você está livre!`
       n: 51,
       layout: "resposta",
       titulo: "Atividade 5b: resposta e ranking",
+      planoB: ["while turno <= 3 repete enquanto o turno for 3 ou menos.", "turno = turno + 1 aumenta o contador a cada volta.", "Sem essa linha, o turno nunca muda e o laço nunca acaba."],
       codigo: [
         {
           rotulo: "Gabarito",

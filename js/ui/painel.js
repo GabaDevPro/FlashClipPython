@@ -123,7 +123,7 @@
   }
 
   function roteiro(slide) {
-    var partes = [bloco('Fala', slide.fala), bloco('Interação', slide.interacao), bloco('Resposta', slide.resposta)].filter(Boolean);
+    var partes = [bloco('Fala', slide.fala), bloco('Interação', slide.interacao), bloco('Resposta', slide.resposta), PI.aoVivoUi.planoB(slide)].filter(Boolean);
     return el('div', 'painel__roteiro', partes.length ? partes : [txt('p', 'placar-ui__nota', 'O roteiro não traz fala para este slide.')]);
   }
 

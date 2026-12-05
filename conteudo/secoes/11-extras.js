@@ -33,6 +33,7 @@ PI.secao({
       n: 65,
       layout: "resposta",
       titulo: "Bônus 1: resposta e ranking",
+      planoB: ["input devolve texto, e aqui não precisa de int: só vamos colar texto.", "O + junta as partes do recibo, e o espaço dentro das aspas conta.", "Se fosse número, teria que usar str(...) para colar."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -51,6 +52,7 @@ print("Recibo: " + nome + " pagou R$ " + aluguel)`,
       n: 66,
       layout: "conceito",
       titulo: "%: o resto da divisão",
+      planoB: ["% dá o resto da divisão: 7 dividido por 2 sobra 1.", "Resto 0 é número par; resto 1 é ímpar.", "Os # ao lado são comentários só para lembrar o resultado."],
       codigo: [
         {
           rotulo: "Exemplo",
@@ -85,6 +87,7 @@ print(8 % 2)   # sobra 0: par`,
       n: 68,
       layout: "resposta",
       titulo: "Bônus 2: resposta e ranking",
+      planoB: ["% 2 dá o resto da divisão por 2: 0 é par, 1 é ímpar.", "== 0 compara se o resto é zero; = sozinho guardaria valor.", "input devolve texto, por isso int(...) no dado."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -128,6 +131,7 @@ else:
       n: 70,
       layout: "resposta",
       titulo: "Bônus 3: resposta e ranking",
+      planoB: ["range(1, 6) gera 1, 2, 3, 4 e 5: o 6 não entra.", "vezes * aluguel multiplica a volta atual pelo aluguel.", "O print com vírgulas mostra texto e números na mesma linha."],
       codigo: [
         {
           rotulo: "Gabarito",
@@ -175,6 +179,7 @@ Comprou o terreno em 5 turnos!`
       n: 72,
       layout: "resposta",
       titulo: "Bônus 4: resposta e ranking",
+      planoB: ["while saldo < 1000 repete enquanto o saldo for menor que 1000.", "Cada volta soma 200 ao saldo e 1 ao contador de turnos.", "Quando o saldo chega a 1000, a condição vira falsa e o laço para."],
       codigo: [
         {
           rotulo: "Gabarito",
