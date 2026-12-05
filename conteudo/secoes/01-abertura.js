@@ -63,9 +63,9 @@ PI.secao({
       itens: [
         { texto: "Cada um de vocês é um jogador." },
         { texto: "Acertou, ganha dinheiro do jogo: R$ 300 para o 1º, R$ 200 para o 2º, R$ 100 para o 3º e R$ 50 para quem acertar depois." },
-        { texto: "O 1º de cada atividade ganha 1 Bis. Quem terminar mais rico, o Magnata da Liga, leva uma caixa inteira." }
+        { texto: "O 1º, o 2º e o 3º de cada atividade ganham 1 Bis. O Magnata da Liga leva uma caixa inteira." }
       ],
-      fala: "Avise que o 1º de cada atividade ganha 1 Bis na hora e que quem termina depois do top 3 também ganha R$ 50, então vale terminar mesmo atrasado. No fim, o ranking divide as caixas de Bis e todo mundo que acertou alguma atividade ganha pelo menos 1 Bis."
+      fala: "Avise: o top 3 de cada atividade ganha 1 Bis cada; quem termina depois do top 3 ganha R$ 50 no ranking, então vale terminar mesmo atrasado; quem responder certo as perguntas que a gente fizer também ganha 1 Bis. No fim, o Magnata leva uma caixa inteira e tem um sorteio que vale outra caixa."
     },
     {
       n: 7,

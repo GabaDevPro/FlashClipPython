@@ -171,7 +171,7 @@ test('o slide 60 mostra o link e o QR code do Forms, e nenhum outro slide tem QR
   assert.deepEqual(slides.filter((s) => s.qr !== undefined).map((s) => s.n), [60]);
 });
 
-test('o 1º lugar de cada atividade ganha 1 Bis e quem acerta fora do top 3 também pontua', () => {
+test('o top 3 de cada atividade ganha 1 Bis e quem acerta depois do top 3 também pontua', () => {
   assert.ok(Object.values(config.atividades).every((a) => a.premio === '1 Bis'));
   assert.ok(Object.values(config.atividades).every((a) => a.acerto > 0 && a.acerto < a.premios[2]));
 });

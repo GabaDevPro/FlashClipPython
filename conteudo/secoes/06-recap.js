@@ -24,7 +24,7 @@ PI.secao({
       titulo: "Ranking parcial",
       ranking: "parcial",
       roleta: true,
-      interacao: "Roleta: sorteio de um prêmio entre todos que acertaram alguma atividade."
+      interacao: "Não sortear aqui: o sorteio é um só, no fim, e vale uma caixa inteira de Bis. A roleta deste slide fica de reserva."
     }
   ]
 });

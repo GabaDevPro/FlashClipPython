@@ -211,7 +211,7 @@
       s.appendChild(esquerda);
       return s;
     }
-    var extra = denso ? codigos(slide) : el('div', 'enunciado__premio', [P.dado(3), P.dado(4), el('div', '', [P.chocolate(), txt('span', 'rotulo', textoPremio(ctx, slide) + ' para o 1º lugar')])]);
+    var extra = denso ? codigos(slide) : el('div', 'enunciado__premio', [P.dado(3), P.dado(4), el('div', '', [P.chocolate(), txt('span', 'rotulo', textoPremio(ctx, slide) + ' para o 1º, o 2º e o 3º')])]);
     s.appendChild(el('div', 'enunciado__grade', [esquerda, el('div', 'enunciado__lado', [P.cronometro(minutosDe(ctx, slide), 'normal', slide.atividade), extra])]));
     return s;
   };
@@ -221,7 +221,7 @@
     var longa = linhas > 4;
     var s = base(slide, 'resposta' + (longa ? ' slide--resposta-longa' : ''));
     s.appendChild(titulo(slide));
-    var premio = el('div', 'resposta__premio', [P.chocolate(), txt('span', 'rotulo', 'prêmio do 1º lugar: ' + textoPremio(ctx, slide))]);
+    var premio = el('div', 'resposta__premio', [P.chocolate(), txt('span', 'rotulo', 'prêmio do top 3: ' + textoPremio(ctx, slide) + ' cada')]);
     var top3 = el('ol', 'top3');
     top3.setAttribute('data-top3', slide.atividade);
     ['1º', '2º', '3º'].forEach(function (pos, i) {

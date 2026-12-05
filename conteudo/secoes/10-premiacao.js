@@ -17,11 +17,11 @@ PI.secao({
       titulo: "Prêmios",
       itens: [
         { titulo: "Magnata da Liga", texto: "1 caixa de Bis" },
-        { titulo: "2º e 3º lugar", texto: "2º: meia caixa. 3º: um quarto de caixa." },
-        { titulo: "Quem acertou", texto: "1 Bis cada e sorteio na roleta" }
+        { titulo: "Sorteio final", texto: "1 caixa de Bis para quem a roleta escolher" },
+        { titulo: "Sobrou Bis?", texto: "1 para cada pessoa presente" }
       ],
       roleta: true,
-      interacao: "Chamar os vencedores para a frente, nesta ordem: Magnata (1 caixa), 2º (meia caixa), 3º (um quarto), melhor jogada do boss (2 Bis), sorteio na roleta (2 Bis) e, por fim, 1 Bis para cada um que acertou alguma atividade, seguindo o ranking do placar (L) de cima para baixo até acabar. Foto do grupo."
+      interacao: "Ordem: Magnata da Liga (1 caixa), depois o sorteio na roleta (R) valendo 1 caixa, entre todos que acertaram alguma atividade. O que sobrar de Bis: 1 para cada pessoa presente. Foto do grupo."
     },
     {
       n: 59,
