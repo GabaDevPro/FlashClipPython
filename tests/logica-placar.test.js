@@ -136,6 +136,26 @@ test('inscrever pula quem já está no placar e mantém jogadores e resultados',
   assert.deepEqual(depois.resultados, { '1': ['j1'] });
 });
 
+test('buscar acha pelo pedaço do nome, sem diferenciar acento nem maiúscula, e aceita mais de uma palavra', () => {
+  const e = comJogadores(['João Vitor Souza Braga', 'Júlio César', 'Ana Luisa', 'Joao Pedro']);
+  const nomes = (termo) => pl.buscar(e.jogadores, termo).map((j) => j.nome);
+  assert.deepEqual(nomes('joão'), ['João Vitor Souza Braga', 'Joao Pedro']);
+  assert.deepEqual(nomes('  JULIO '), ['Júlio César']);
+  assert.deepEqual(nomes('joao bra'), ['João Vitor Souza Braga']);
+  assert.deepEqual(nomes(''), ['João Vitor Souza Braga', 'Júlio César', 'Ana Luisa', 'Joao Pedro']);
+  assert.deepEqual(nomes('zé'), []);
+});
+
+test('entrar no top 3 coloca o jogador na próxima posição da atividade', () => {
+  let e = comJogadores(['Ana', 'Bruno', 'Carla', 'Diego']);
+  e = pl.entrarNoTop3(e, '1', 'j3');
+  e = pl.entrarNoTop3(e, '1', 'j1');
+  assert.deepEqual(e.resultados['1'], ['j3', 'j1']);
+  assert.throws(() => pl.entrarNoTop3(e, '1', 'j3'), /já está/);
+  e = pl.entrarNoTop3(e, '1', 'j2');
+  assert.throws(() => pl.entrarNoTop3(e, '1', 'j4'), /completo/);
+});
+
 test('adicionar recusa nome com caractere de controle ou de direção de texto', () => {
   assert.throws(() => pl.adicionarJogador(vazio(), 'Ana‮'), /caractere/);
   assert.throws(() => pl.adicionarJogador(vazio(), 'A​na'), /caractere/);

@@ -124,10 +124,33 @@
     }, e);
   }
 
+  // Minúscula e sem acento, para a busca achar "joao" em "João".
+  function semAcento(texto) {
+    return String(texto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  }
+
+  // Busca do placar: cada palavra digitada precisa aparecer em algum pedaço do nome.
+  function buscar(jogadores, termo) {
+    var partes = semAcento(termo).split(/\s+/).filter(Boolean);
+    return jogadores.filter(function (j) {
+      var nome = semAcento(j.nome);
+      return partes.every(function (p) { return nome.indexOf(p) !== -1; });
+    });
+  }
+
+  // Põe o jogador na próxima posição livre do top 3 da atividade.
+  function entrarNoTop3(e, atividade, id) {
+    var atuais = e.resultados[atividade] || [];
+    if (atuais.indexOf(id) !== -1) { throw new Error('Esse jogador já está no top 3.'); }
+    if (atuais.length >= MAX_TOP) { throw new Error('O top 3 desta atividade já está completo.'); }
+    return registrarTop3(e, atividade, atuais.concat([id]));
+  }
+
   var api = {
     MAX_NOME: MAX_NOME, adicionarJogador: adicionarJogador, renomearJogador: renomearJogador, marcarAcertou: marcarAcertou,
     removerJogador: removerJogador, registrarTop3: registrarTop3, ranking: ranking, top3: top3,
-    candidatosSorteio: candidatosSorteio, marcarPorLista: marcarPorLista, inscrever: inscrever
+    candidatosSorteio: candidatosSorteio, marcarPorLista: marcarPorLista, inscrever: inscrever,
+    buscar: buscar, entrarNoTop3: entrarNoTop3
   };
 
   raiz.PI = raiz.PI || {};

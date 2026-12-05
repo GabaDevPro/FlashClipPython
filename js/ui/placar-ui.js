@@ -9,6 +9,7 @@
   var config = null;
   var atividadeSel = null;
   var statusTexto = '';
+  var busca = '';
 
   function aberto() { return !!caixa && !caixa.hidden; }
 
@@ -36,10 +37,72 @@
     return b;
   }
 
+  // Botão que põe o jogador na próxima posição livre do top 3 da atividade escolhida no placar.
+  function acaoTop3(estado, j) {
+    var atuais = estado.resultados[atividadeSel] || [];
+    var pos = atuais.indexOf(j.id);
+    if (pos !== -1) { return txt('span', 'placar-ui__posicao', (pos + 1) + 'º lugar'); }
+    if (atuais.length >= 3) { return null; }
+    var lugar = (atuais.length + 1) + 'º';
+    var b = botao('Pôr em ' + lugar, function () {
+      busca = '';
+      tentar(function (s) { return PI.placar.entrarNoTop3(s, atividadeSel, j.id); },
+        j.nome + ' entrou em ' + lugar + ' lugar na ' + config.atividades[atividadeSel].nome + '.');
+    }, 'placar-ui__top');
+    b.setAttribute('data-chave', 'top3-' + j.id);
+    return b;
+  }
+
+  function linhasJogadores(estado) {
+    var achados = PI.placar.buscar(estado.jogadores, busca);
+    if (!achados.length) {
+      return [txt('li', 'placar-ui__nota', busca ? 'Ninguém com esse nome. Se for visitante, adicione no campo de baixo.' : 'Nenhum jogador ainda.')];
+    }
+    return achados.map(function (j) { return linhaJogador(estado, j); });
+  }
+
+  function linhaJogador(estado, j) {
+    var nome = el('input', 'placar-ui__campo');
+    nome.value = j.nome;
+    nome.maxLength = PI.placar.MAX_NOME;
+    nome.setAttribute('aria-label', 'Nome de ' + j.nome);
+    nome.setAttribute('data-chave', 'nome-' + j.id);
+    nome.addEventListener('change', function () {
+      tentar(function (s) { return PI.placar.renomearJogador(s, j.id, nome.value); }, 'Nome corrigido.');
+    });
+    var marca = el('input');
+    marca.type = 'checkbox';
+    marca.checked = j.acertou;
+    marca.setAttribute('data-chave', 'acertou-' + j.id);
+    marca.addEventListener('change', function () {
+      tentar(function (s) { return PI.placar.marcarAcertou(s, j.id, marca.checked); });
+    });
+    return el('li', 'placar-ui__linha', [nome, acaoTop3(estado, j), el('label', 'placar-ui__marca', [marca, ' acertou']),
+      botao('Remover', function () { tentar(function (s) { return PI.placar.removerJogador(s, j.id); }, 'Jogador removido.'); }, 'placar-ui__botao--leve')]);
+  }
+
   function secaoJogadores(estado) {
+    var procurar = el('input', 'placar-ui__campo placar-ui__busca');
+    procurar.type = 'search';
+    procurar.value = busca;
+    procurar.placeholder = 'Buscar nome (ex.: joao)';
+    procurar.setAttribute('aria-label', 'Buscar jogador');
+    procurar.setAttribute('data-chave', 'busca');
+    var lista = el('ul', 'placar-ui__jogadores', linhasJogadores(estado));
+    procurar.addEventListener('input', function () {
+      busca = procurar.value;
+      lista.replaceChildren.apply(lista, linhasJogadores(PI.loja.obter()));
+    });
+    // Enter com um só resultado leva o foco ao botão do top 3: um segundo Enter confirma.
+    procurar.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter') { return; }
+      e.preventDefault();
+      var botoes = lista.querySelectorAll('.placar-ui__top');
+      if (lista.children.length === 1 && botoes.length === 1) { botoes[0].focus(); }
+    });
     var entrada = el('input', 'placar-ui__campo');
     entrada.maxLength = PI.placar.MAX_NOME;
-    entrada.placeholder = 'Nome do jogador';
+    entrada.placeholder = 'Nome do visitante';
     entrada.setAttribute('aria-label', 'Nome do jogador');
     entrada.setAttribute('data-chave', 'novo-jogador');
     var form = el('form', 'placar-ui__linha', [entrada, txt('button', 'placar-ui__botao', 'Adicionar')]);
@@ -48,25 +111,6 @@
       var nome = entrada.value;
       tentar(function (s) { return PI.placar.adicionarJogador(s, nome); }, 'Jogador adicionado.');
     });
-    var lista = el('ul', 'placar-ui__jogadores', estado.jogadores.map(function (j) {
-      var nome = el('input', 'placar-ui__campo');
-      nome.value = j.nome;
-      nome.maxLength = PI.placar.MAX_NOME;
-      nome.setAttribute('aria-label', 'Nome de ' + j.nome);
-      nome.setAttribute('data-chave', 'nome-' + j.id);
-      nome.addEventListener('change', function () {
-        tentar(function (s) { return PI.placar.renomearJogador(s, j.id, nome.value); }, 'Nome corrigido.');
-      });
-      var marca = el('input');
-      marca.type = 'checkbox';
-      marca.checked = j.acertou;
-      marca.setAttribute('data-chave', 'acertou-' + j.id);
-      marca.addEventListener('change', function () {
-        tentar(function (s) { return PI.placar.marcarAcertou(s, j.id, marca.checked); });
-      });
-      return el('li', 'placar-ui__linha', [nome, el('label', 'placar-ui__marca', [marca, ' acertou']),
-        botao('Remover', function () { tentar(function (s) { return PI.placar.removerJogador(s, j.id); }, 'Jogador removido.'); }, 'placar-ui__botao--leve')]);
-    }));
     var colar = el('textarea', 'placar-ui__campo');
     colar.rows = 3;
     colar.placeholder = 'Um nome por linha';
@@ -76,7 +120,7 @@
       PI.loja.definir(r.estado, { desfazivel: true });
       status(r.desconhecidos.length ? 'Não achei: ' + r.desconhecidos.join(', ') : 'Lista marcada.', r.desconhecidos.length > 0);
     });
-    return el('section', 'placar-ui__secao', [txt('h3', '', 'Jogadores (' + estado.jogadores.length + ')'), form, lista,
+    return el('section', 'placar-ui__secao', [txt('h3', '', 'Jogadores (' + estado.jogadores.length + ')'), procurar, lista, form,
       el('details', '', [txt('summary', '', 'Colar lista de quem acertou alguma atividade'), colar, marcarLista])]);
   }
 
@@ -171,8 +215,9 @@
       el('div', 'placar-ui__grade', [secaoJogadores(estado), el('div', '', [secaoTop3(estado), secaoRanking(estado), secaoPartida()])])
     );
     caixa.querySelector('.placar-ui__status').setAttribute('role', 'status');
-    var alvo = foco && caixa.querySelector('[data-chave="' + foco + '"]');
-    (alvo || caixa.querySelector('[data-chave="novo-jogador"]')).focus();
+    var alvo = (foco && caixa.querySelector('[data-chave="' + foco + '"]')) || caixa.querySelector('[data-chave="busca"]');
+    alvo.focus();
+    if (alvo.getAttribute('data-chave') === 'busca') { alvo.setSelectionRange(alvo.value.length, alvo.value.length); }
   }
 
   function abrir(atividadeAtual) {
